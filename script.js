@@ -111,10 +111,10 @@
 
     // A small studio of light strips gives the chrome frame its reflections
     const studio = new T.Scene();
-    studio.background = new T.Color(0x1a2380);
+    studio.background = new T.Color(0x5a5468);
     // position, size, colour (values above 1 are brighter than white)
-    [[-5, 3, 3, 1.6, 8, [5, 12, 16]], [5, 1, 4, 1.2, 9, [14, 6, 13]], [0, 6, 0, 9, 2, [14, 14, 16]], [2, -5, 3, 7, 1.2, [3, 4, 18]], [-3, -4, 4, 3, .8, [16, 9, 7]],
-     [-5, 1, 9, 7, 9, [.04, .5, .95]], [4, 3, 9, 6, 7, [.8, .12, .62]], [2, -5, 9, 9, 4, [.2, .16, 1.3]]].forEach(([x, y, z, a, b, c]) => {
+    [[-5, 3, 3, 1.4, 8, [7, 15, 11]], [5, 1, 4, 1, 9, [16, 8, 11]], [0, 6, 0, 9, 1.6, [16, 15, 13]], [2, -5, 3, 7, 1, [15, 10, 4]], [-3, -4, 4, 3, .8, [10, 7, 15]],
+     [-6, 3, 9, 6, 7, [.3, .82, .6]], [5, 3, 9, 6, 7, [.95, .45, .72]], [1, -6, 9, 10, 5, [1, .78, .5]]].forEach(([x, y, z, a, b, c]) => {
       const m = new T.Mesh(new T.PlaneGeometry(a, b), new T.MeshBasicMaterial({ color: new T.Color(...c), side: T.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
     });
@@ -124,6 +124,8 @@
     const sun = new T.DirectionalLight(0xffffff, 2.4);
     sun.position.set(-4, 5, 7);
     scene.add(sun);
+    const torch = new T.PointLight(0xffffff, touch ? 0 : 60, 14);
+    scene.add(torch);
 
     const poly = pts => new T.Shape(pts.map(p => new T.Vector2(...p)));
     const ring = r => [[0, r], [r, 0], [0, -r], [-r, 0]];
@@ -131,7 +133,7 @@
     shape.holes.push(new T.Path(ring(1.7).reverse().map(p => new T.Vector2(...p))));
     const fg = new T.ExtrudeGeometry(shape, { depth: .42, bevelSize: .035, bevelThickness: .045, bevelSegments: 4 });
     fg.translate(0, 0, -.21);
-    const frame = new T.Mesh(fg, new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .16, iridescence: .7, iridescenceIOR: 1.5, iridescenceThicknessRange: [260, 260] }));
+    const frame = new T.Mesh(fg, new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .12, iridescence: .45, iridescenceIOR: 1.3, iridescenceThicknessRange: [260, 260] }));
     scene.add(frame);
 
     // Swarm
@@ -164,13 +166,13 @@
         m: new T.Matrix4().makeRotationFromEuler(new T.Euler(rnd(3), rnd(3), rnd(3))).elements
       };
     });
-    const tones = [0xffffff, 0xffffff, 0xffffff, 0x7fdcff, 0xffffff, 0xffb8dc, 0xc9d2ff].map(c => new T.Color(c));
-    bits.forEach((b, i) => swarm.setColorAt(i, tones[i % 7]));
+    const tones = [0xffffff, 0xffffff, 0x9fe8c8, 0xffffff, 0xffffff, 0xffb9d2, 0xffffff, 0xffd79a, 0xffffff].map(c => new T.Color(c));
+    bits.forEach((b, i) => swarm.setColorAt(i, tones[i % 9]));
 
     // A tunnel of thin diamonds behind the frame
     const loopGeo = new T.BufferGeometry().setFromPoints(ring(1.95).map(p => new T.Vector3(...p, 0)));
     const tunnel = Array.from({ length: 9 }, (_, i) => {
-      const l = new T.LineLoop(loopGeo, new T.LineBasicMaterial({ color: 0xaebcff, transparent: true }));
+      const l = new T.LineLoop(loopGeo, new T.LineBasicMaterial({ color: 0xffffff, transparent: true }));
       scene.add(l);
       return l;
     });
@@ -213,7 +215,7 @@
         l.position.z = -.4 - d * 1.1;
         l.rotation.set(frame.rotation.x * .6, frame.rotation.y > 1 ? 0 : (-.42 + Math.sin(t * .4) * .22 + px * .3 + yaw) * calmDown * .7, d * .06);
         l.scale.setScalar(1 + d * .16);
-        l.material.opacity = (1 - d / 9) * Math.min(1, d) * .5 * (1 - ease(.66, .74, p)) * ease(.3, 1.6, t);
+        l.material.opacity = (1 - d / 9) * Math.min(1, d) * .38 * (1 - ease(.66, .74, p)) * ease(.3, 1.6, t);
         l.visible = l.material.opacity > .01;
       });
       swarm.rotation.set(py * .1 * calmDown, (-.3 + Math.sin(t * .4) * .22 + px * .35 + yaw) * calmDown + net * (1 - tick) * .25, 0);
@@ -221,6 +223,7 @@
       // Swarm
       const out = swarm.instanceMatrix.array, unit = 2 * tan * base / h;
       const hx = (mx - w / 2 - ox) * unit, hy = -(my - h / 2 - oy) * unit;
+      if (mx < w) torch.position.set(hx, hy, 2.4);
       const burst = ease(.66, .86, p);
       bits.forEach((b, i) => {
         const born = ease(b.s * .7, b.s * .7 + 1.3, t);
@@ -271,8 +274,8 @@
       camera.aspect = w / h;
       // On phones the frame takes the space between the header and the name
       const top = $('#intro').offsetTop, room = top - 72;
-      lift = wide ? -h * .045 : 64 + room / 2 - h / 2;
-      const share = Math.min(wide ? .7 : room / h, (wide ? .46 : .82) * w / h);
+      lift = wide ? -h * .085 : 64 + room / 2 - h / 2;
+      const share = Math.min(wide ? .66 : room / h, (wide ? .46 : .82) * w / h);
       base = 3.9 / (2 * tan * share);
       renderer.setPixelRatio(sharp);
       renderer.setSize(w, h, false);
@@ -315,7 +318,7 @@
       const k = 1 / (1.55 - z * .45);
       const hit = lit && lit.includes(p.word.toLowerCase());
       g.globalAlpha = hit ? 1 : (.1 + ((z + 1) / 2) ** 1.6 * .9) * (lit ? .3 : 1);
-      g.fillStyle = hit ? '#7fdcff' : '#ffffff';
+      g.fillStyle = hit ? '#ffd79a' : '#ffffff';
       g.font = `750 ${Math.max(11, size * .05 * k)}px Archivo, Arial, sans-serif`;
       g.fillText(p.word, size / 2 + x * R * k * 1.25, size / 2 + y * R * k * 1.25);
     });
@@ -348,7 +351,7 @@
       dx: a() * 5, dy: a() * 5, dz: a() * 5, s: Math.random(), tone: i % 6 === 0 ? 1 : i % 9 === 0 ? 2 : 0
     })));
   };
-  const tint = ['#ffffff', '#7fdcff', '#ffb8dc'];
+  const tint = ['#0a0a0a', '#4a4a4a', '#ffffff'];
   const drawAt = t => {
     if (calm) t = 9;
     const a = Math.sin(t * .5) * .55 + spin, ca = Math.cos(a), sa = Math.sin(a), R = side * .4;
