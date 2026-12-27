@@ -1,1155 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Viren Bhalgamiya — AI Engineer • ML Specialist • Full-Stack Developer</title>
-    <!-- Bootstrap for layout only -->
-    <link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4bb.svg"
-        type="image/svg+xml">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Animate.css for quick entrance animations -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Viren Bhalgamiya, AI Engineer</title>
+  <meta name="description" content="Viren Bhalgamiya is an AI Engineer building LLM applications, multi-agent systems and production AI platforms.">
+  <meta property="og:title" content="Viren Bhalgamiya, AI Engineer">
+  <meta property="og:description" content="LLM applications, multi-agent systems and production AI platforms.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 4 4'%3E%3Cpath d='M0-1.7L1.7 0 0 1.7-1.7 0Z' fill='%23fff' stroke='%23d81e2a' stroke-width='.3'/%3E%3Cpath d='M-.62-.75h.32L0 .35.42-.95h.24L.12.85h-.26Z' fill='%23111114'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Viren Bhalgamiya, home"><svg class="mark" viewBox="-2 -2 4 4" aria-hidden="true"><path d="M0-1.8L1.8 0 0 1.8-1.8 0Z" fill="none" stroke="#d81e2a" stroke-width=".2"/><path d="M-.62-.75h.32L0 .35.42-.95h.24L.12.85h-.26Z" fill="#111114"/></svg><span>Viren Bhalgamiya</span></a>
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  </header>
 
-    <!-- Global animated background (behind all content) -->
-    <div id="vanta-bg" class="background-animation" aria-hidden="true"></div>
-    <!-- Mobile toggling navbar (visible up to 992px) -->
-    <nav class="mobile-nav" aria-label="Mobile navigation">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div class="mobile-logo">
-                <img src="assets/logo.png" alt="Viren Bhalgamiya" class="mobile-logo-img">
-            </div>
-            <button class="btn btn-link mobile-nav-toggler" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mobileNav" aria-controls="#mobileNav" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <i class="fas fa-bars fa-lg"></i>
-            </button>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="intro">
+        <h1>Viren Bhalgamiya</h1>
+        <p class="lead">AI Engineer building LLM applications, multi-agent systems and production AI platforms.</p>
+        <p>Currently at Illuminati Consulting. M.Tech in Machine Learning from Dhirubhai Ambani University (formerly DA-IICT).</p>
+        <p class="actions"><a class="btn solid" href="#projects">See projects</a><a class="btn" href="#contact">Get in touch</a></p>
+      </div>
+      <div class="stage" id="stage" aria-hidden="true"><svg class="mark" viewBox="-2 -2 4 4" aria-hidden="true"><path d="M0-1.8L1.8 0 0 1.8-1.8 0Z" fill="none" stroke="#d81e2a" stroke-width=".2"/><path d="M-.62-.75h.32L0 .35.42-.95h.24L.12.85h-.26Z" fill="#111114"/></svg></div>
+    </section>
+
+    <section class="band about" id="about">
+      <img src="assets/profile_pic_1.jpg" alt="Viren Bhalgamiya" width="1204" height="1600" loading="lazy">
+      <div>
+        <h2>I take AI systems from prototype to production</h2>
+        <p>I build LLM applications in Python: RAG pipelines and knowledge bases, LangChain and LangGraph agents, prompt engineering, and evaluation. I have shipped a voice AI system and MCP-based agent tooling using FastAPI, PostgreSQL and Docker.</p>
+        <dl class="edu">
+          <div><dt>M.Tech, Machine Learning</dt><dd>Dhirubhai Ambani University (formerly DA-IICT), 2024–2026, 8.2/10. Fine-tuned pretrained language models for domain-specific tasks in research collaborations with ISRO and DRDO.</dd></div>
+          <div><dt>B.E., Computer Engineering</dt><dd>Vadodara Institute of Engineering (GTU), 2020–2024, 8.66/10.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band dark" id="experience">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li>
+          <div class="when"><h3>Illuminati Consulting</h3><p>AI Engineer</p><p>Aug 2026 – Present</p></div>
+          <div class="what"><ul><li>Engineering a GenAI analytics platform on Databricks that lets stakeholders explore enterprise data in natural language, with Unity Catalog for governed access and Genie for conversational querying.</li><li>Designing agentic workflows that interpret business data across sources and produce decision-ready insights.</li><li>Coordinating multiple AI agents to break down complex analytical questions and combine their findings.</li><li>Built the company's hiring portal, deployed on Microsoft Azure.</li></ul></div>
+        </li>
+        <li>
+          <div class="when"><h3>CognitivTrust</h3><p>AI Intern</p><p>Dec 2025 – Jun 2026, remote</p></div>
+          <div class="what"><dl><div><dt>less vulnerability triage time</dt><dd>42%</dd></div><div><dt>of active repositories adopted it</dt><dd>35%</dd></div><div><dt>fewer false positives</dt><dd>28%</dd></div><div><dt>fewer pipeline failures</dt><dd>31%</dd></div></dl><ul><li>Designed and deployed MCP servers exposing enterprise SDLC tools to secure code generation and analysis agents.</li><li>Structured repository, vulnerability and threat-modeling data into knowledge bases for LLM agents, improving STRIDE-based threat detection accuracy by 19%.</li><li>Built monitoring, evaluation and observability workflows for distributed MCP-integrated agents.</li></ul></div>
+        </li>
+        <li>
+          <div class="when"><h3>Duchas Technology</h3><p>AI Intern</p><p>Jun 2025 – Nov 2025, hybrid</p></div>
+          <div class="what"><dl><div><dt>of inbound email automated</dt><dd>60%</dd></div><div><dt>saved every week</dt><dd>15 h</dd></div><div><dt>daily requests supported</dt><dd>3,000+</dd></div><div><dt>higher inference throughput</dt><dd>37%</dd></div></dl><ul><li>Shipped a voice-enabled AI system from prototype to production and built NLP email workflows that automate information extraction.</li><li>Designed backend microservices and API pipelines with Django and Docker.</li><li>Improved ML pipeline observability and cloud cost efficiency.</li></ul></div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="band" id="projects">
+      <h2>Projects</h2>
+      <div class="features">
+        <article class="feature">
+          <div class="art ink" aria-hidden="true"><svg viewBox="0 0 400 220"><g class="l1"><rect x="24" y="36" width="132" height="148" rx="8" fill="#fff"/><path d="M38 142l18-8 16 6 14-10 12-62 14 70 16-6 14 4" fill="none" stroke="#d81e2a" stroke-width="4" stroke-linejoin="round"/><path d="M38 162h104" stroke="#c9c5c8" stroke-width="3"/></g>
+<g class="l2"><path d="M156 110h36M212 60l54 50M212 110h54M212 160l54-50" stroke="#fff" stroke-width="2" fill="none"/><path d="M192 60v100" stroke="#fff" stroke-width="2"/><path d="M204 43L221 60L204 77L187 60Z" fill="#d81e2a"/><path d="M204 93L221 110L204 127L187 110Z" fill="#d81e2a"/><path d="M204 143L221 160L204 177L187 160Z" fill="#d81e2a"/></g>
+<g class="l3"><rect x="266" y="66" width="110" height="88" rx="8" fill="#fff"/><path d="M298 110l16 16 32-34" fill="none" stroke="#111114" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+          <div class="copy">
+            <h3>Multi-Agent Incident Response System</h3>
+            <p>A LangGraph agent team that investigates production outages: it correlates metrics, clusters error logs, retrieves runbooks, proposes root causes and waits for a human to approve the fix.</p>
+            <ul><li>Covers 12 incident categories and cuts investigation time by 45%</li><li>Mean-time-to-resolution down 38% across 500+ simulated incidents</li><li>Workflow tracing, audit logs, role-based access and an evaluation harness with ground truth</li></ul>
+            <p class="tech">LangGraph, FastAPI, PostgreSQL, Redis, Next.js, Docker</p>
+            <a class="btn" href="https://github.com/Virenbhalgamiya/multi-agent-incident-response-system" target="_blank" rel="noopener">View code<span class="sr"> for Multi-Agent Incident Response System</span></a>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="art red" aria-hidden="true"><svg viewBox="0 0 400 220"><g class="l1"><path d="M50 160H130V96H220V60H340" fill="none" stroke="#111114" stroke-width="6" stroke-linejoin="round"/><path d="M130 115L143 128L130 141L117 128Z" fill="#111114"/><path d="M220 65L233 78L220 91L207 78Z" fill="#111114"/><path d="M175 83L188 96L175 109L162 96Z" fill="#111114"/></g>
+<g class="l2"><path d="M50 160C150 230 310 200 340 60" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M232 158l36 36M268 158l-36 36" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+<g class="l3"><path d="M50 136L74 160L50 184L26 160Z" fill="#fff"/><path d="M340 28L372 60L340 92L308 60Z" fill="#fff"/><path d="M327 60l9 9 17-18" fill="none" stroke="#d81e2a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+          <div class="copy">
+            <h3>FailureForge: Adversarial Agent Evaluation Engine</h3>
+            <p>Checks whether an agent completed a task through a valid path, not only whether the final state looks correct, then tests whether the grader itself can be gamed.</p>
+            <ul><li>7 reward-hacking detectors, including direct state manipulation and tool-order bypass</li><li>Generates new benchmarks from failed agent trajectories</li><li>Red-teams the grader with 8 attack patterns to score its robustness</li></ul>
+            <p class="tech">Python, FastAPI, Docker, Pytest</p>
+            <a class="btn" href="https://github.com/Virenbhalgamiya/failureforge" target="_blank" rel="noopener">View code<span class="sr"> for FailureForge: Adversarial Agent Evaluation Engine</span></a>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="art pale" aria-hidden="true"><svg viewBox="0 0 400 220"><g class="l1"><rect x="40" y="24" width="250" height="172" rx="8" fill="#111114"/><g stroke-width="8" stroke-linecap="round" stroke="#77747b"><path d="M64 54h90M84 80h130M84 132h100M64 158h60"/></g></g>
+<g class="l2"><rect x="40" y="93" width="250" height="26" fill="#d81e2a"/><path d="M84 106h150" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+<g class="l3"><path d="M236 116h128a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H262l-18 18v-18h-8a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8z" fill="#fff"/><path d="M248 138h100M248 158h64" stroke="#111114" stroke-width="7" stroke-linecap="round"/></g></svg></div>
+          <div class="copy">
+            <h3>Automated Code Review Service</h3>
+            <p>A hybrid review API that combines LLM feedback with Python ast static analysis, designed for use as a CI/CD quality gate.</p>
+            <ul><li>Flags bad practices, undocumented blocks and hardcoded credentials</li><li>Pairs context-aware LLM feedback with reproducible rule checks</li><li>Stores quality metrics in PostgreSQL as JSONB</li></ul>
+            <p class="tech">Python, FastAPI, LLM APIs, PostgreSQL, Docker</p>
+            <a class="btn" href="https://github.com/Virenbhalgamiya/Automatic-code-review" target="_blank" rel="noopener">View code<span class="sr"> for Automated Code Review Service</span></a>
+          </div>
+        </article>
+        <article class="feature">
+          <div class="art ink" aria-hidden="true"><svg viewBox="0 0 400 220"><g class="l1"><rect x="212" y="28" width="150" height="164" rx="6" fill="#fff"/><path d="M212 62h150M212 94h150M212 126h150M212 158h150M308 28v164" stroke="#c9c5c8" stroke-width="2"/><path d="M226 46h56M226 78h40M226 110h62M226 142h46M226 174h54" stroke="#111114" stroke-width="6" stroke-linecap="round"/><path d="M322 46h26M322 110h26M322 174h26" stroke="#d81e2a" stroke-width="6" stroke-linecap="round"/></g>
+<g class="l3" stroke="#d81e2a" stroke-width="10" stroke-linecap="round"><path d="M42 98v24M64 78v64M86 52v116M108 84v52M130 36v148M152 70v80M174 94v32"/></g></svg></div>
+          <div class="copy">
+            <h3>Munim AI: Voice&#8209;First Business Copilot</h3>
+            <p>A voice copilot for kirana merchants, built for the Paytm Build for India AI Hackathon. Shopkeepers ask in Hindi, Hinglish or Marathi and hear the answer spoken back.</p>
+            <ul><li>Updates the credit ledger by voice, saved only after the merchant confirms</li><li>Dashboard ranks insights by their rupee impact</li><li>Matches UPI repayments and sends Telegram reminders</li></ul>
+            <p class="tech">Python, FastAPI, Groq, SQLite, Telegram Bot API</p>
+            <a class="btn" href="https://github.com/Virenbhalgamiya/munim-ai" target="_blank" rel="noopener">View code<span class="sr"> for Munim AI: Voice-First Business Copilot</span></a>
+          </div>
+        </article>
+      </div>
+      <div class="more">
+        <h3>More projects</h3>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-show="all" aria-pressed="true">All</button>
+          <button type="button" data-show="ai" aria-pressed="false">Agents and LLMs</button>
+          <button type="button" data-show="ml" aria-pressed="false">Machine learning</button>
+          <button type="button" data-show="sys" aria-pressed="false">Software and systems</button>
         </div>
-
-        <div class="collapse" id="mobileNav">
-            <div class="mobile-nav-panel">
-                <div class="mobile-nav-header text-center">AI Engineer • ML Specialist</div>
-                <nav class="mobile-nav-links mt-3 text-center" aria-label="Mobile links">
-                    <a class="nav-link" href="#hero" data-bs-toggle="collapse" data-bs-target="#mobileNav">Home</a>
-                    <a class="nav-link" href="#about" data-bs-toggle="collapse" data-bs-target="#mobileNav">About</a>
-                    <a class="nav-link" href="#skills" data-bs-toggle="collapse" data-bs-target="#mobileNav">Skills</a>
-                    <a class="nav-link" href="#experience" data-bs-toggle="collapse" data-bs-target="#mobileNav">Experience</a>
-                    <a class="nav-link" href="#projects" data-bs-toggle="collapse"
-                        data-bs-target="#mobileNav">Projects</a>
-                    <a class="nav-link" href="#contact" data-bs-toggle="collapse"
-                        data-bs-target="#mobileNav">Contact</a>
-                </nav>
-
-                <div class="mobile-nav-socials text-center mt-3">
-                    <a class="social-link" href="https://github.com/Virenbhalgamiya" target="_blank"
-                        aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a class="social-link ms-3" href="https://www.linkedin.com/in/viren-bhalgamiya/" target="_blank"
-                        aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-                </div>
-            </div>
-        </div>
-    </nav>
-    <!-- Left sidebar (replaces top navbar) -->
-    <aside class="sidebar" aria-label="Sidebar navigation">
-        <div class="sidebar-inner">
-            <div class="sidebar-name"><img src="assets/logo.png" alt="Viren Bhalgamiya" class="sidebar-logo"></div>
-            <div class="sidebar-role">AI Engineer • ML Specialist</div>
-
-            <nav class="sidebar-nav mt-3" aria-label="Main navigation">
-                <ul>
-                    <li><a class="nav-link" href="#hero">Home</a></li>
-                    <li><a class="nav-link" href="#about">About</a></li>
-                    <li><a class="nav-link" href="#skills">Skills</a></li>
-                    <li><a class="nav-link" href="#experience">Experience</a></li>
-                    <li><a class="nav-link" href="#projects">Projects</a></li>
-                    <li><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="sidebar-socials mt-3">
-                <a class="social-link" href="https://github.com/Virenbhalgamiya" target="_blank"><i
-                        class="fab fa-github"></i></a>
-                <a class="social-link" href="https://www.linkedin.com/in/viren-bhalgamiya/" target="_blank"><i
-                        class="fab fa-linkedin"></i></a>
-            </div>
-        </div>
-    </aside>
-
-    <div class="portfolio-container">
-        <main class="content" role="main">
-
-            <!-- HERO -->
-            <header id="hero" class="hero-section">
-                <!-- decorative blurred layers -->
-                <div class="hero-layer layer-1"></div>
-                <div class="hero-layer layer-2"></div>
-                <div class="hero-wave"></div>
-
-                <div class="container h-100 d-flex align-items-center">
-                    <div class="row w-100">
-                        <div class="col-lg-7 d-flex flex-column justify-content-center text-white hero-intro">
-                            <h1 class="display-4 fw-bold reveal grenze-gotisch">Viren Bhalgamiya</h1>
-                            <p class="lead text-glow mt-2 reveal delay-1">AI Engineer building LLM applications, agentic systems and production AI platforms</p>
-                            <p class="small text-muted mt-2 reveal delay-1">AI Engineer @ Illuminati Consulting | M.Tech in Machine Learning, Dhirubhai Ambani University (formerly DA-IICT)</p>
-                            <p class="text-muted small mt-3 reveal delay-2">I have hands-on Python experience building LLM applications: RAG pipelines and knowledge bases, LangChain and LangGraph agents, prompt engineering, and evaluation. I have shipped AI systems to production, including a voice AI system and MCP-based agent tooling, using Python, FastAPI, PostgreSQL and Docker.</p>
-                        </div>
-
-                        <div class="col-lg-5 d-flex justify-content-center align-items-center">
-                            <div class="profile-card reveal delay-2">
-                                <div class="profile-photo-wrap">
-                                    <img src="assets/profile_pic_1.jpg" alt="Viren Bhalgamiya" class="profile-photo">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </header>
-
-            <!-- ABOUT -->
-            <section id="about" class="section section-pattern">
-                <div class="container">
-                    <div class="row align-items-center">
-                        <div class="col-lg-5 mb-4">
-                            <div class="glass-card p-4 reveal">
-                                <h4 class="mb-3">Quick Facts</h4>
-                                <p class="mb-1"><i class="fas fa-envelope me-2 text-primary"></i>
-                                    virubhalgamiya@gmail.com</p>
-                                <p class="mb-2">📍 India | Open to global opportunities (EU / Remote)</p>
-                                <div class="mt-3">
-                                    <a href="https://github.com/Virenbhalgamiya"
-                                        class="badge tech-badge me-1">GitHub</a>
-                                    <a href="https://leetcode.com/u/viren_1712/"
-                                        class="badge tech-badge me-1">LeetCode</a>
-                                    <a href="https://www.linkedin.com/in/viren-bhalgamiya/"
-                                        class="badge tech-badge">LinkedIn</a>
-                                </div>
-                                <div class="mt-4 highlights">
-                                    <div class="d-grid gap-3">
-                                        <div class="glass-card p-3 highlight-card">AI / ML Systems</div>
-                                        <div class="glass-card p-3 highlight-card">Backend &amp; APIs</div>
-                                        <div class="glass-card p-3 highlight-card">Agentic AI &amp; Automation</div>
-                                        <div class="glass-card p-3 highlight-card">Open to EU / US roles</div>
-                                        <div class="glass-card p-3 highlight-card">Software Roles</div>
-                                        <div class="glass-card p-3 highlight-card">Data Roles</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-7">
-                            <div class="reveal">
-                                <h2>About Me</h2>
-                                <p class="lead text-muted">I’m Viren Bhalgamiya, a software engineer and AI/ML
-                                    practitioner with strong foundations in computer science and applied machine
-                                    learning.</p>
-                                <p class="text-muted">I build practical, production-grade systems rather than
-                                    experimental prototypes, focusing on reliable integration of ML into backend
-                                    platforms.</p>
-                                <p class="text-muted">My work sits at the intersection of AI systems, backend
-                                    engineering, and automation, emphasizing efficiency, cost-awareness, and real-world
-                                    impact.</p>
-
-                                <div class="row mt-4">
-                                    <div class="col-md-6">
-                                        <div class="edu-card glass-card p-3 mb-3 reveal delay-1">
-                                            <h5 class="mb-1">M.Tech in Machine Learning</h5>
-                                            <small class="text-muted">Dhirubhai Ambani University (formerly DA-IICT) · 2024–2026 · 8.2/10</small>
-                                            <small class="text-muted d-block mt-2">Fine-tuned pretrained language models for domain-specific tasks in research collaborations with ISRO and DRDO</small>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="edu-card glass-card p-3 mb-3 reveal delay-1">
-                                            <h5 class="mb-1">B.E. in Computer Engineering</h5>
-                                            <small class="text-muted">Vadodara Institute of Engineering (GTU) · 2020–2024 · 8.66/10</small>
-                                            <small class="text-muted d-block mt-2">Focus: DSA, OS, DBMS, Computer
-                                                Networks</small>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="glass-card p-3 mt-3 reveal">
-                                    <h5 class="mb-2">Currently looking for:</h5>
-                                    <ul class="project-features">
-                                        <li>AI / ML Engineer roles</li>
-                                        <li>Backend or GenAI-focused positions</li>
-                                        <li>Teams building real-world, scalable AI systems</li>
-                                        <li>Software Roles</li>
-                                        <li>Data Roles</li>
-                                    </ul>
-
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- EXPERIENCE -->
-            <section id="experience" class="section">
-                <div class="container">
-                    <div class="section-header text-center mb-4 reveal">
-                        <h2>Experience</h2>
-                        <p class="text-muted">Experience of AI engineering and software development roles.</p>
-                    </div>
-
-                    <div class="row g-4">
-                        <div class="col-lg-6">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-1">AI Engineer — Illuminati Consulting</h5>
-                                <small class="text-muted">Aug 2026 — Present</small>
-                                <ul class="mt-2 project-features">
-                                    <li>Engineering a GenAI-powered analytics platform on Databricks that lets stakeholders explore enterprise data in natural language, using Unity Catalog for governed access and Genie for conversational querying.</li>
-                                    <li>Designing agentic workflows that interpret business data across sources and produce decision-ready insights.</li>
-                                    <li>Coordinating multiple AI agents to break down complex analytical questions and combine their findings.</li>
-                                    <li>Built the company's hiring portal, deployed on Microsoft Azure.</li>
-                                </ul>
-                                <div class="mt-2 tech-list">
-                                    <span class="badge">Databricks</span>
-                                    <span class="badge">Unity Catalog</span>
-                                    <span class="badge">Genie</span>
-                                    <span class="badge">Multi-Agent Systems</span>
-                                    <span class="badge">Azure</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-1">AI Intern — CognitivTrust</h5>
-                                <small class="text-muted">Dec 2025 — Jun 2026 • Remote</small>
-                                <ul class="mt-2 project-features">
-                                    <li>Designed and deployed MCP servers exposing enterprise SDLC tools to secure code generation and analysis agents; adopted across 35% of active repositories, cutting vulnerability triage time by 42%.</li>
-                                    <li>Structured repository, vulnerability and threat-modeling data into AI-ready knowledge bases, reducing false positives by 28% and improving STRIDE-based threat detection accuracy by 19%.</li>
-                                    <li>Built monitoring, evaluation and observability workflows for distributed MCP-integrated agents, reducing pipeline failure rates by 31%.</li>
-                                </ul>
-                                <div class="mt-2 tech-list">
-                                    <span class="badge">MCP</span>
-                                    <span class="badge">Agentic AI</span>
-                                    <span class="badge">Python</span>
-                                    <span class="badge">FastAPI</span>
-                                    <span class="badge">React</span>
-                                    <span class="badge">Docker</span>
-                                    <span class="badge">LLM Evaluation</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-1">AI Intern — Duchas Technology</h5>
-                                <small class="text-muted">Jun 2025 — Nov 2025 • Hybrid</small>
-                                <ul class="mt-2 project-features">
-                                    <li>Shipped a voice-enabled AI system from prototype to production and built NLP email workflows that automated extraction for 60% of inbound volume, saving 15 hours/week.</li>
-                                    <li>Designed backend microservices and API pipelines with Django and Docker, supporting 3,000+ daily requests.</li>
-                                    <li>Improved ML pipeline observability and cloud cost efficiency, increasing inference throughput by 37%.</li>
-                                </ul>
-                                <div class="mt-2 tech-list">
-                                    <span class="badge">Python</span>
-                                    <span class="badge">Django</span>
-                                    <span class="badge">FastAPI</span>
-                                    <span class="badge">MongoDB</span>
-                                    <span class="badge">Docker</span>
-                                    <span class="badge">NLP</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-1">Python Developer — Uncanny Consulting Services LLP</h5>
-                                <small class="text-muted">Jan 2024 — April 2024 • On-site</small>
-                                <p class="mt-2 project-summary">Worked as a Python Developer on Odoo ERP, developing and customizing backend modules, implementing business logic, and debugging Python-based workflows.</p>
-                                <div class="mt-2 tech-list">
-                                    <span class="badge">Python</span>
-                                    <span class="badge">Odoo</span>
-                                    <span class="badge">ERP</span>
-                                    <span class="badge">Postgres</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-1">Machine Learning Intern — YBI Foundation</h5>
-                                <small class="text-muted">Jun 2024 — July 2024 • Remote</small>
-                                <p class="mt-2 project-summary">Built and trained machine learning models using Python, NumPy, Pandas, and scikit-learn, with a focus on data preprocessing and feature engineering.</p>
-                                <div class="mt-2 tech-list">
-                                    <span class="badge">Python</span>
-                                    <span class="badge">NumPy</span>
-                                    <span class="badge">Pandas</span>
-                                    <span class="badge">scikit-learn</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SKILLS -->
-            <section id="skills" class="section">
-                <div class="container">
-                    <div class="section-header text-center mb-4 reveal">
-                        <h2>Skills</h2>
-                        <p class="text-muted">Comprehensive skills across programming, AI/ML, backend, cloud, devops,
-                            data and core CS concepts.</p>
-                    </div>
-
-                    <div class="row g-4">
-                        <div class="col-lg-4">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-2">Programming</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Python</span>
-                                    <span class="badge">C++</span>
-                                    <span class="badge">JavaScript</span>
-                                    <span class="badge">SQL</span>
-                                </div>
-                            </div>
-                            <div class="glass-card p-3 mt-3 reveal delay-1">
-                                <h5 class="mb-2">Machine Learning</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Supervised: Linear / Logistic Regression</span>
-                                    <span class="badge">Decision Trees &amp; Random Forest</span>
-                                    <span class="badge">Gradient Boosting (XGBoost, LightGBM)</span>
-                                    <span class="badge">Support Vector Machines (SVM)</span>
-                                    <span class="badge">k-NN</span>
-                                    <span class="badge">Naive Bayes</span>
-                                    <span class="badge">Clustering: KMeans, DBSCAN, Hierarchical</span>
-                                    <span class="badge">PCA &amp; Dimensionality Reduction</span>
-                                    <span class="badge">Probabilistic &amp; Bayesian methods</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-2">
-                                <h5 class="mb-2">Deep Learning</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Neural network</span> <span class="badge">PyTorch</span> <span class="badge">TensorFlow</span>
-                                    <span class="badge">CNNs (image models)</span>
-                                    <span class="badge">RNNs / LSTM / GRU</span>
-                                    <span class="badge">Transformers &amp; Attention</span>
-                                    <span class="badge">Seq2Seq &amp; Translation</span>
-                                    <span class="badge">Autoencoders &amp; GANs</span>
-                                    <span class="badge">Transfer learning &amp; fine-tuning</span>
-                                    <span class="badge">Optimization &amp; regularization</span>
-                                    <span class="badge">Distributed training (conceptual)</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-3">
-                                <h5 class="mb-2">NLP</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Tokenization &amp; preprocessing</span>
-                                    <span class="badge">Word embeddings (word2vec, GloVe)</span>
-                                    <span class="badge">Contextual embeddings (BERT, RoBERTa)</span>
-                                    <span class="badge">Sequence labeling (NER, POS)</span>
-                                    <span class="badge">Text classification &amp; sentiment</span>
-                                    <span class="badge">Summarization &amp; translation</span>
-                                    <span class="badge">Semantic search &amp; retrieval</span>
-                                    <span class="badge">Language model fine-tuning</span> <span class="badge">Hugging Face</span>
-                                    <span class="badge">Evaluation: BLEU, ROUGE, F1</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-2">
-                                <h5 class="mb-2">Agentic AI</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Agent orchestration &amp; workflows</span>
-                                    <span class="badge">LangChain / LangGraph (agent orchestration &amp;
-                                        workflows)</span>
-                                    <span class="badge">Tool integration (APIs, web, DBs)</span> <span class="badge">Model Context Protocol (MCP)</span> <span class="badge">Tool / function calling</span> <span class="badge">Human-in-the-loop systems</span> <span class="badge">AgentOps &amp; agent memory</span>
-                                    <span class="badge">Multi-agent coordination &amp; communication</span>
-                                    <span class="badge">Automated pipelines &amp; playbooks</span>
-                                    <span class="badge">Agent evaluation &amp; safety</span>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        <div class="col-lg-4">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-2">System Design &amp; Architecture</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Scalable system design</span>
-                                    <span class="badge">API architecture &amp; service boundaries</span>
-                                    <span class="badge">Load handling &amp; performance trade-offs</span>
-                                    <span class="badge">Cost-aware architecture (ML systems)</span>
-                                    <span class="badge">Backend + ML system integration</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 reveal mt-3">
-                                <h5 class="mb-2">Backend</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">FastAPI</span>
-                                    <span class="badge">Flask</span>
-                                    <span class="badge">Django</span>
-                                    <span class="badge">Node.js / Express</span>
-                                    <span class="badge">REST &amp; GraphQL APIs</span>
-                                    <span class="badge">API versioning</span>
-                                    <span class="badge">Rate limiting &amp; throttling</span>
-                                    <span class="badge">Websockets / Streaming</span>
-                                    <span class="badge">Auth &amp; OAuth (JWT, sessions)</span>
-                                    <span class="badge">Background jobs &amp; queues (conceptual)</span>
-                                    <span class="badge">Postgres / MySQL</span> <span class="badge">Microsoft SQL Server</span> <span class="badge">MongoDB</span> <span class="badge">SQLite</span>
-                                    <span class="badge">Redis / Caching (performance &amp; latency optimization)</span>
-                                    <span class="badge">Error handling &amp; resilience patterns</span>
-                                    <span class="badge">API Design &amp; Testing</span>
-                                    <span class="badge">Deployment &amp; Scalability</span>
-                                </div>
-                            </div>
-                            <div class="glass-card p-3 mt-3 reveal delay-1">
-                                <h5 class="mb-2">Gen‑AI</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">LLMs (GPT / Llama)</span> <span class="badge">OpenAI &amp; Anthropic APIs</span> <span class="badge">Structured outputs</span>
-                                    <span class="badge">Prompt engineering &amp; prompts</span>
-                                    <span class="badge">Retrieval-Augmented Generation (RAG)</span>
-                                    <span class="badge">Embeddings &amp; Vector DBs (Pinecone, Milvus)</span>
-                                    <span class="badge">Instruction tuning &amp; fine-tuning</span>
-                                    <span class="badge">Evaluation &amp; safety (hallucination mitigation)</span>
-                                    <span class="badge">LLM cost optimization</span>
-                                    <span class="badge">Few-shot / retrieval tuning</span>
-                                </div>
-                            </div>
-                            <div class="glass-card p-3 mt-3 reveal delay-3">
-                                <h5 class="mb-2">MLOps</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Model serving patterns (BentoML, Seldon)</span>
-                                    <span class="badge">CI/CD for models (GitHub Actions)</span>
-                                    <span class="badge">Experiment tracking (MLflow, Weights &amp; Biases)</span>
-                                    <span class="badge">Monitoring &amp; observability (Prometheus, Grafana)</span>
-                                    <span class="badge">Feature stores &amp; data pipelines</span>
-                                    <span class="badge">Model versioning &amp; rollout strategies</span>
-                                    <span class="badge">Model monitoring &amp; drift detection</span>
-                                    <span class="badge">Containerization (Docker) &amp; k8s deployments</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4">
-                            <div class="glass-card p-3 reveal">
-                                <h5 class="mb-2">Data</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Pandas</span>
-                                    <span class="badge">NumPy</span>
-                                    <span class="badge">SQL / Data Modeling</span>
-                                    <span class="badge">ETL &amp; Data Pipelines</span>
-                                    <span class="badge">Feature Engineering</span>
-                                    <span class="badge">Time-series &amp; Forecasting</span>
-                                    <span class="badge">Clustering &amp; Segmentation</span>
-                                    <span class="badge">Recommendation Systems</span>
-                                    <span class="badge">Data Visualization (matplotlib / seaborn / Plotly)</span>
-                                    <span class="badge">Experiment Tracking (MLflow, Weights &amp; Biases)</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-1">
-                                <h5 class="mb-2">Data &amp; AI Platforms</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Databricks AI/ML workspace</span>
-                                    <span class="badge">Unity Catalog</span>
-                                    <span class="badge">Databricks Genie</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-1">
-                                <h5 class="mb-2">AI-Assisted Development</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Microsoft Copilot Studio</span>
-                                    <span class="badge">ChatGPT Codex</span>
-                                    <span class="badge">Cursor</span>
-                                    <span class="badge">Rapid prototyping</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-1">
-                                <h5 class="mb-2">CS Concepts</h5>
-                                <div class="d-flex flex-wrap gap-2"><span class="badge">DSA</span> <span
-                                        class="badge">OS</span> <span class="badge">DBMS</span> <span
-                                        class="badge">OOPS</span></div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-2">
-                                <h5 class="mb-2">Engineering Practices</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Clean code &amp; refactoring</span>
-                                    <span class="badge">Debugging production issues</span>
-                                    <span class="badge">Logging-first development</span>
-                                    <span class="badge">Trade-off driven decisions</span>
-                                    <span class="badge">Maintainable &amp; testable code</span> <span class="badge">Unit testing (PyTest, Google Test)</span> <span class="badge">Code reviews</span> <span class="badge">Agile</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-1">
-                                <h5 class="mb-2">DevOps / Tools</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">Docker &amp; Docker Compose</span>
-                                    <span class="badge">Kubernetes (k8s) basics</span>
-                                    <span class="badge">Terraform (infra as code)</span>
-                                    <span class="badge">CI/CD (GitHub Actions / Jenkins)</span>
-                                    <span class="badge">Monitoring &amp; Observability (Prometheus, Grafana)</span>
-                                    <span class="badge">Cloud: AWS &amp; GCP fundamentals</span>
-                                    <span class="badge">Automated Testing &amp; Linting</span>
-                                    <span class="badge">Version Control (Git) workflows</span>
-                                </div>
-                            </div>
-
-                            <div class="glass-card p-3 mt-3 reveal delay-2">
-                                <h5 class="mb-2">Cloud</h5>
-                                <div class="d-flex flex-wrap gap-2"><span class="badge">AWS Basics</span> <span class="badge">AWS S3</span> <span class="badge">Microsoft Azure</span> <span class="badge">GCP</span> <span
-                                        class="badge">Vercel</span> <span class="badge">Render</span></div>
-                            </div>
-                            <div class="glass-card p-3 mt-3 reveal delay-2">
-                                <h5 class="mb-2">Web Development</h5>
-                                <div class="d-flex flex-wrap gap-2">
-                                    <span class="badge">HTML5 &amp; Semantic Markup</span>
-                                    <span class="badge">CSS3, Flexbox &amp; Grid</span>
-                                    <span class="badge">Responsive Design</span>
-                                    <span class="badge">JavaScript (ES6+)</span>
-                                    <span class="badge">TypeScript</span>
-                                    <span class="badge">React / Next.js</span>
-                                    <span class="badge">Node.js &amp; Express</span>
-                                    <span class="badge">REST &amp; GraphQL APIs</span>
-                                    <span class="badge">Postgres &amp; MongoDB</span>
-                                    <span class="badge">Authentication (JWT, OAuth)</span>
-                                    <span class="badge">Testing (Jest, Cypress)</span>
-                                    <span class="badge">Docker &amp; CI/CD</span>
-                                    <span class="badge">Web Security &amp; Performance</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PROJECTS -->
-            <section id="projects" class="section section-alt">
-                <div class="container">
-                    <div class="section-header text-center mb-4 reveal">
-                        <h2>Personal Projects</h2>
-                        <p class="text-muted">Multi-agent systems, agent evaluation, RAG, machine learning and systems projects, with source code on GitHub.</p>
-                    </div>
-
-                    <div class="row g-4" id="project-list">
-                        <div class="col-md-6 col-lg-6">
-                            <article class="project-card glass-card reveal featured" data-owner="Virenbhalgamiya"
-                                data-repo="multi-agent-incident-response-system" data-tech="LangGraph,FastAPI,PostgreSQL,Redis,Next.js,Docker">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-tower-broadcast"></i></div>
-                                <h5 class="project-title">Multi-Agent Incident Response System</h5>
-                                <p class="project-summary">A LangGraph agent team that investigates production outages: it correlates metrics, clusters error logs, retrieves runbooks, proposes root causes and coordinates human approval of the fix.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Root-cause analysis across 12 incident categories, reducing investigation time by 45%</li>
-                                    <li>Workflow tracing, audit logging, human approval steps and role-based access control</li>
-                                    <li>Deterministic evaluation harness over synthetic incidents with ground truth</li>
-                                    <li>Mean-time-to-resolution down 38% across 500+ simulated incidents</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">LangGraph</span> <span class="badge">FastAPI</span> <span class="badge">PostgreSQL</span> <span class="badge">Redis</span> <span class="badge">Next.js</span> <span class="badge">Docker</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/multi-agent-incident-response-system" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/multi-agent-incident-response-system" target="_blank" aria-label="Multi-Agent Incident Response System on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-6">
-                            <article class="project-card glass-card reveal featured" data-owner="Virenbhalgamiya"
-                                data-repo="failureforge" data-tech="Python,FastAPI,Docker,Pytest">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
-                                <h5 class="project-title">FailureForge: Adversarial Agent Evaluation Engine</h5>
-                                <p class="project-summary">An evaluation engine that checks whether an agent completed a task through a valid path, not only whether the final state looks correct, and tests whether the grader itself can be gamed.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>7 reward-hacking detectors, including direct state manipulation and tool-order bypass</li>
-                                    <li>Automatic benchmark generation from failed agent trajectories</li>
-                                    <li>Grader red-teaming with 8 attack patterns and a robustness score</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">Python</span> <span class="badge">FastAPI</span> <span class="badge">Docker</span> <span class="badge">Pytest</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/failureforge" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/failureforge" target="_blank" aria-label="FailureForge: Adversarial Agent Evaluation Engine on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-6">
-                            <article class="project-card glass-card reveal featured" data-owner="Virenbhalgamiya"
-                                data-repo="Automatic-code-review" data-tech="Python,FastAPI,LLM APIs,PostgreSQL,Docker">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-code"></i></div>
-                                <h5 class="project-title">Automated Code Review Service</h5>
-                                <p class="project-summary">A hybrid code review API that combines LLM-based review with Python ast static analysis, designed for use as a CI/CD quality gate.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Flags bad practices, undocumented blocks and hardcoded credentials</li>
-                                    <li>Context-aware LLM feedback alongside reproducible rule checks</li>
-                                    <li>Quality metrics persisted in PostgreSQL as JSONB</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">Python</span> <span class="badge">FastAPI</span> <span class="badge">LLM APIs</span> <span class="badge">PostgreSQL</span> <span class="badge">Docker</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/Automatic-code-review" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/Automatic-code-review" target="_blank" aria-label="Automated Code Review Service on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-6">
-                            <article class="project-card glass-card reveal featured" data-owner="Virenbhalgamiya"
-                                data-repo="munim-ai" data-tech="Python,FastAPI,Groq,SQLite,Telegram Bot API">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-microphone-lines"></i></div>
-                                <h5 class="project-title">Munim AI: Voice-First Business Copilot</h5>
-                                <p class="project-summary">A voice copilot for kirana merchants, built for the Paytm Build for India AI Hackathon. Shopkeepers ask about their business in Hindi, Hinglish or Marathi and hear the answer spoken back.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Voice updates to the credit ledger, saved only after the merchant confirms</li>
-                                    <li>Proactive dashboard with ranked insights and their rupee impact</li>
-                                    <li>UPI repayment matching and Telegram payment reminders</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">Python</span> <span class="badge">FastAPI</span> <span class="badge">Groq</span> <span class="badge">SQLite</span> <span class="badge">Telegram Bot API</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/munim-ai" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/munim-ai" target="_blank" aria-label="Munim AI: Voice-First Business Copilot on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="adaptive-agentic-rag" data-tech="LangGraph,ChromaDB,FastAPI,Docker">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-diagram-project"></i></div>
-                                <h5 class="project-title">Agentic Adaptive RAG</h5>
-                                <p class="project-summary">A RAG system that picks a retrieval strategy per query, grades its own answers and retries when they are not grounded. Built in collaboration with @Hiral373.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Adaptive routing: simple retrieval, multi-hop or web search</li>
-                                    <li>Self-grading for grounding and relevance, with query rewriting</li>
-                                    <li>Knowledge base of physics and ML papers from arXiv</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">LangGraph</span> <span class="badge">ChromaDB</span> <span class="badge">FastAPI</span> <span class="badge">Docker</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/adaptive-agentic-rag" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/adaptive-agentic-rag" target="_blank" aria-label="Agentic Adaptive RAG on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="chennai-metro-agentic-prototype" data-tech="LangGraph,Groq,FAISS,Streamlit,SQLite">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-train-subway"></i></div>
-                                <h5 class="project-title">Chennai Metro Grievance Agents</h5>
-                                <p class="project-summary">A multilingual help and grievance prototype designed for Chennai Metro, where AI agents intake, triage, route and help resolve passenger complaints.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Safety guardrail escalates critical complaints to a human officer</li>
-                                    <li>RAG over operating procedures to draft resolution plans</li>
-                                    <li>Replies in the passenger’s original language</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">LangGraph</span> <span class="badge">Groq</span> <span class="badge">FAISS</span> <span class="badge">Streamlit</span> <span class="badge">SQLite</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/chennai-metro-agentic-prototype" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/chennai-metro-agentic-prototype" target="_blank" aria-label="Chennai Metro Grievance Agents on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Enterprise-ops-management-platform" data-tech="LangGraph,FastAPI,PostgreSQL,Redis,Next.js,Docker">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-building"></i></div>
-                                <h5 class="project-title">Enterprise Operations Agent Platform</h5>
-                                <p class="project-summary">A platform where specialized agents collaborate to automate internal business operations, with manual approvals and observability.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Dynamic planning and coordinator agents</li>
-                                    <li>Human-in-the-loop approval center</li>
-                                    <li>Role-based access and audit logging</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">LangGraph</span> <span class="badge">FastAPI</span> <span class="badge">PostgreSQL</span> <span class="badge">Redis</span> <span class="badge">Next.js</span> <span class="badge">Docker</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/Enterprise-ops-management-platform" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/Enterprise-ops-management-platform" target="_blank" aria-label="Enterprise Operations Agent Platform on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Federated-Anomaly-Detection" data-tech="PyTorch,Opacus,Federated Learning,VAE">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-user-shield"></i></div>
-                                <h5 class="project-title">Federated Anomaly Detection with Differential Privacy</h5>
-                                <p class="project-summary">A reproducible study of federated anomaly detection with client-side DP-SGD, measuring what privacy costs in accuracy. Developed with @Hiral373.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Compared with centralized and local-only baselines over 3 seeds</li>
-                                    <li>On non-IID data, FedAvg reached 0.775 ROC AUC vs 0.733 local-only</li>
-                                    <li>Privacy cost of about 0.05 AUC at the tested budgets</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">PyTorch</span> <span class="badge">Opacus</span> <span class="badge">Federated Learning</span> <span class="badge">VAE</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/Federated-Anomaly-Detection" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/Federated-Anomaly-Detection" target="_blank" aria-label="Federated Anomaly Detection with Differential Privacy on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="gnn-particle-tracking" data-tech="PyTorch,Graph Neural Networks,Physics">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-atom"></i></div>
-                                <h5 class="project-title">GNN Particle Track Segmentation</h5>
-                                <p class="project-summary">A graph neural network pipeline that reconstructs 3D particle trajectories from detector hits, inspired by the Exa.TrkX project. Built in collaboration with @Hiral373.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Converts collision events into graphs of hits and candidate edges</li>
-                                    <li>3 rounds of edge-convolution message passing</li>
-                                    <li>Weighted loss for imbalanced true and background edges</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">PyTorch</span> <span class="badge">Graph Neural Networks</span> <span class="badge">Physics</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/gnn-particle-tracking" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/gnn-particle-tracking" target="_blank" aria-label="GNN Particle Track Segmentation on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Device-Diagnostic-Log-Parser" data-tech="C++17,CMake,SQLite">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-file-lines"></i></div>
-                                <h5 class="project-title">Device Diagnostic Log Parser</h5>
-                                <p class="project-summary">A modular C++17 command-line tool that ingests, validates and aggregates structured diagnostic logs, then stores the summaries in SQLite.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Line-by-line streaming with std::string_view parsing</li>
-                                    <li>Tracks malformed entries without raising exceptions</li>
-                                    <li>RAII resource management and JSON-serialized metrics</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">C++17</span> <span class="badge">CMake</span> <span class="badge">SQLite</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/Device-Diagnostic-Log-Parser" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/Device-Diagnostic-Log-Parser" target="_blank" aria-label="Device Diagnostic Log Parser on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="High-Performance-Order-Matching-Engine" data-tech="C++20,CMake,TCP,Multithreading">
-                                <div class="project-thumb project-thumb-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></div>
-                                <h5 class="project-title">Order Matching Engine</h5>
-                                <p class="project-summary">A C++ trading system with a limit order book, price-time priority matching, a TCP order gateway and asynchronous market-data publishing.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Limit and market orders with add, cancel and modify</li>
-                                    <li>Object pool and ring queue to limit hot-path allocation</li>
-                                    <li>Stress benchmark for 1,000,000 orders</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">C++20</span> <span class="badge">CMake</span> <span class="badge">TCP</span> <span class="badge">Multithreading</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/High-Performance-Order-Matching-Engine" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/High-Performance-Order-Matching-Engine" target="_blank" aria-label="Order Matching Engine on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="langchain_chatbot" data-tech="LangChain,Streamlit,Docker,LLM">
-                                <div class="project-thumb" style="background-image:url('assets/langchain_chatbot.png')">
-
-                                    . </div>
-                                <h5 class="project-title">LangChain Chatbot</h5>
-                                <!-- <img src="https://unsplash.com/photos/a-small-robot-is-standing-next-to-a-cell-phone-rNH2Pcgg888" /> -->
-                                <p class="project-summary">A multi-page Streamlit collection demonstrating practical
-                                    LangChain chatbot patterns: basic chat, context-aware memory, internet-enabled
-                                    queries, and document / SQL / website integrations. The app showcases runnable
-                                    chains and prompt templates to structure model interactions, with Docker support for
-                                    deployment.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Multiple chatbot examples: memory, internet access, docs and DB integration</li>
-                                    <li>Message history management and prompt templates</li>
-                                    <li>Runnable chains to compose model + tools</li>
-                                    <li>Streamlit UI with Docker run instructions</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">LangChain</span> <span
-                                            class="badge">Streamlit</span> <span class="badge">Python</span> <span
-                                            class="badge">Docker</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Collaborative-Research-Agent"
-                                data-tech="Transformers,Streamlit,Embeddings,NetworkX">
-                                <div class="project-thumb"><img src="assets/research_agent.png"
-                                        alt="Collaborative Research Agent"></div>
-                                <h5 class="project-title">Collaborative Research Agent</h5>
-                                <p class="project-summary">An automated literature-review agent that fetches papers
-                                    (e.g., from arXiv), summarizes each paper using transformer models, detects
-                                    contradictions via semantic similarity, and visualizes relationships and
-                                    contradictions in an interactive graph. Built to accelerate research synthesis and
-                                    expose conflicting findings.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Fetches papers by query and summarizes them</li>
-                                    <li>Contradiction / similarity detection using semantic embeddings</li>
-                                    <li>Interactive visualization of relationships (network graph)</li>
-                                    <li>Streamlit UI with configurable number of papers</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">transformers</span> <span
-                                            class="badge">sentence-transformers</span> <span
-                                            class="badge">NetworkX</span> <span class="badge">Streamlit</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Inventory-management" data-tech="MERN,MongoDB,Express,React,Node">
-                                <div class="project-thumb"><img src="assets/inventory.png" alt="Inventory Management">
-                                </div>
-                                <h5 class="project-title">Inventory Management (MERN CRUD)</h5>
-                                <p class="project-summary">A MERN-stack inventory system demonstrating full CRUD for
-                                    product records (create, read, update, delete). The repository includes a backend
-                                    server and frontend client with instructions to run locally, and shows API
-                                    interactions for listing and managing products stored in MongoDB.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Product CRUD (GET/POST/PUT/DELETE) operations</li>
-                                    <li>Separate Backend and Frontend (MERN architecture)</li>
-                                    <li>MongoDB for persistent storage and example run instructions</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">MongoDB</span> <span
-                                            class="badge">Express</span> <span class="badge">React</span> <span
-                                            class="badge">Node</span></div>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="AI-agent-for-cyber-security" data-tech="Agents,Cybersecurity,Automation">
-                                <div class="project-thumb"><img src="assets/cyber_security.png"
-                                        alt="AI Agent for Cyber Security"></div>
-                                <h5 class="project-title">AI Agent for Cyber Security</h5>
-                                <p class="project-summary">An AI agent framework for automating cybersecurity workflows:
-                                    scanning, alert triage, and threat-intelligence enrichment. See the repo for
-                                    implementation details and usage examples.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Automated vulnerability scanning and reporting</li>
-                                    <li>Incident triage assistance with prioritization heuristics</li>
-                                    <li>Threat intelligence enrichment and contextualization</li>
-                                    <li>Extensible agent plugins for integrations and playbooks</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">Python</span> <span
-                                            class="badge">Agents</span> <span class="badge">Security</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo"
-                                        href="https://github.com/Virenbhalgamiya/AI-agent-for-cyber-security"
-                                        target="_blank">View on GitHub</a>
-                                    <a class="repo-icon"
-                                        href="https://github.com/Virenbhalgamiya/AI-agent-for-cyber-security"
-                                        target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Expense-Management-System-with-AI-Insights"
-                                data-tech="FastAPI,React,Postgres,Groq,Chart.js">
-                                <div class="project-thumb"><img src="assets/expense_mgt.png"
-                                        alt="Expense Management System"></div>
-                                <h5 class="project-title">Expense Management System with AI Insights</h5>
-                                <p class="project-summary">A full-stack expense manager: FastAPI backend with
-                                    PostgreSQL, React frontend, and Groq LLM integration to generate AI-driven financial
-                                    insights. Supports JWT authentication, role-based access (employee / manager),
-                                    analytics dashboards, and Docker deployment instructions.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Expense submission, tracking and approval workflows</li>
-                                    <li>AI-powered spending analysis and categorization (Groq LLM)</li>
-                                    <li>Role-based permissions and analytics dashboard (Chart.js)</li>
-                                    <li>Docker-ready backend and frontend with API docs</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">FastAPI</span> <span
-                                            class="badge">Postgres</span> <span class="badge">React</span> <span
-                                            class="badge">Groq LLM</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Recommendfy-Project" data-tech="Flask,scikit-learn,TensorFlow,Recommender">
-                                <div class="project-thumb"><img src="assets/recommend.png"
-                                        alt="Recommendfy — E-Commerce Recommender"></div>
-                                <h5 class="project-title">Recommendfy — E-Commerce Recommender</h5>
-                                <p class="project-summary">An e-commerce recommendation system built with Flask that
-                                    implements content-based, collaborative filtering, hybrid, and multi-model
-                                    recommendation strategies. The repo covers data preprocessing, model training, and
-                                    integration of recommendations into a Flask web app for serving personalized
-                                    suggestions.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Content-based, collaborative and hybrid recommenders</li>
-                                    <li>Model training and evaluation with scikit-learn / TensorFlow</li>
-                                    <li>Flask integration to display personalized recommendations</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">Flask</span> <span
-                                            class="badge">scikit-learn</span> <span class="badge">TensorFlow</span>
-                                    </div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Customer-Segmentation" data-tech="K-Means,Clustering,Visualization">
-                                <div class="project-thumb"><img src="assets/customer.png"
-                                        alt="Customer Segmentation (K-Means)"></div>
-                                <h5 class="project-title">Customer Segmentation (K‑Means)</h5>
-                                <p class="project-summary">An exploration of customer segmentation using k-means
-                                    clustering on a Mall Customers dataset (Kaggle). The README documents data
-                                    exploration, visualization, and cluster-validation techniques (elbow, silhouette,
-                                    gap statistic) to determine optimal k and interpret clusters for targeted marketing.
-                                </p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Data exploration and visualization (histograms, boxplots, PCA)</li>
-                                    <li>K‑Means clustering with cluster validation methods (elbow, silhouette, gap)</li>
-                                    <li>Interpretation of clusters for marketing segmentation</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">K‑Means</span> <span
-                                            class="badge">Pandas</span> <span class="badge">Matplotlib</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Chatbot_using_Langchain_with_memory"
-                                data-tech="LangChain,Google-Gemini,Memory">
-                                <div class="project-thumb"><img src="assets/gemini.png"
-                                        alt="LangChain Chatbot with Memory"></div>
-                                <h5 class="project-title">LangChain Google Gemini Chatbot</h5>
-                                <p class="project-summary">A Colab notebook showcasing a LangChain-based chatbot
-                                    integrated with Google Gemini. Demonstrates message history
-                                    (InMemoryChatMessageHistory), multiple sessions, prompt templates, message trimming
-                                    to manage context, and runnable chains to compose model+memory behaviors.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Google Gemini integration via LangChain</li>
-                                    <li>Message history and multi-session support</li>
-                                    <li>Prompt templates, message trimming, and runnable chains</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">LangChain</span> <span
-                                            class="badge">Google Gemini</span> <span class="badge">Python</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="Multilingual-Sentiment-analysis-dashboard"
-                                data-tech="LSTM,NaiveBayes,NLPreprocessing,Streamlit">
-                                <div class="project-thumb"><img src="assets/sentiment_anal.jpg"
-                                        alt="Multilingual Sentiment Analysis Dashboard"></div>
-                                <h5 class="project-title">Multilingual Sentiment Analysis Dashboard</h5>
-                                <p class="project-summary">A sentiment analysis project combining classical and deep
-                                    models: TF‑IDF + Multinomial Naive Bayes and an LSTM (TensorFlow/Keras) for
-                                    multilingual text classification. Includes preprocessing with NLTK/SpaCy, evaluation
-                                    (confusion matrix), and a Streamlit dashboard for visualization.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>TF‑IDF + Naive Bayes baseline with hyperparameter tuning</li>
-                                    <li>LSTM model implemented with TensorFlow/Keras</li>
-                                    <li>Preprocessing (NLTK/Spacy) and Streamlit dashboard for results</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">TensorFlow</span> <span
-                                            class="badge">scikit-learn</span> <span class="badge">NLTK</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" target="_blank">View on
-                                        GitHub</a>
-                                    <a class="repo-icon" href="#" target="_blank"><i
-                                            class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="CodeBuddy" data-tech="JS,Python,NodeJs, React, Machine-Learning, NLP, LLM">
-                                <div class="project-thumb"><img src="assets/ta.png" alt="CodeBuddy"></div>
-                                <h5 class="project-title">CodeBuddy</h5>
-                                <p class="project-summary">An AI-powered Virtual Teaching Assistant that analyzes code, errors, and user intent to provide context-aware guidance. It uses ML-based relatedness checks to reduce LLM usage and cost. Designed to enhance conceptual learning rather than answer dumping.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Intelligent input validation to ensure code, error, and issue relevance</li>
-                                    <li>Guided explanations instead of direct solutions to promote learning</li>
-                                    <li>Real-time code understanding and conceptual assistance</li>
-                                    <li>Automated error analysis with context-aware feedback</li>
-                                    <li>Cost-efficient architecture by minimizing unnecessary LLM calls</li>
-                                </ul>
-                                <div class="mt-2">
-                                    <strong>Tech Stack:</strong>
-                                    <div class="tech-list">
-                                        <span class="badge">Python</span>
-                                        <span class="badge">Machine Learning</span>
-                                        <span class="badge">NLP</span>
-                                        <span class="badge">CLI Tooling</span>
-                                        <span class="badge">LLM Integration</span>
-                                    </div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/CodeBuddy" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/CodeBuddy" target="_blank" aria-label="CodeBuddy on GitHub"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="col-md-6 col-lg-4">
-                            <article class="project-card glass-card reveal" data-owner="Virenbhalgamiya"
-                                data-repo="aadhaar-demographic-update-analysis" data-tech="Pandas,Data-Analysis,Visualization">
-                                <div class="project-thumb"><img src="assets/uidai_image.png" alt="Aadhaar Demographic Update Analysis"></div>
-                                <h5 class="project-title">Aadhaar Demographic Update Analysis</h5>
-                                <p class="project-summary">Exploratory analysis of Aadhaar demographic update data: cleaning, aggregation, and visualizations to surface trends across age, gender, and regional updates. Includes reproducible notebooks and summary charts.</p>
-                                <h6 class="mb-1">Key Features:</h6>
-                                <ul class="project-features">
-                                    <li>Data cleaning and validation pipelines</li>
-                                    <li>Aggregated demographic summaries by region and time</li>
-                                    <li>Interactive visualizations and summary notebooks</li>
-                                </ul>
-                                <div class="mt-2"><strong>Tech Stack:</strong>
-                                    <div class="tech-list"><span class="badge">Pandas</span> <span class="badge">Matplotlib</span> <span class="badge">Seaborn</span> <span class="badge">Jupyter</span></div>
-                                </div>
-                                <div class="mt-3 d-flex justify-content-between align-items-center">
-                                    <a class="btn btn-outline-primary btn-sm open-repo" href="https://github.com/Virenbhalgamiya/aadhaar-demographic-update-analysis" target="_blank">View on GitHub</a>
-                                    <a class="repo-icon" href="https://github.com/Virenbhalgamiya/aadhaar-demographic-update-analysis" target="_blank"><i class="fab fa-github fa-lg"></i></a>
-                                </div>
-                            </article>
-                        </div>
-
-                    </div>
-                </div>
-            </section>
-
-            <!-- CONTACT -->
-            <section id="contact" class="section">
-                <div class="container">
-                    <div class="row justify-content-center">
-                        <div class="col-lg-8">
-                            <div class="glass-card p-4 reveal contact-card text-center">
-                                <h3 class="mb-2">Let's work together</h3>
-                                <p class="text-muted mb-3">Available for AI/ML, Backend &amp; GenAI roles — open to EU /
-                                    US positions</p>
-
-                                <div class="contact-list d-flex flex-column align-items-center">
-                                    <a class="contact-item" href="mailto:virubhalgamiya@gmail.com"><i
-                                            class="fas fa-envelope me-2"></i>virubhalgamiya@gmail.com</a>
-                                    <a class="contact-item" href="tel:+919624866176"><i
-                                            class="fas fa-phone me-2"></i>+91 9624866176</a>
-                                    <a class="contact-item" href="https://www.linkedin.com/in/viren-bhalgamiya/"
-                                        target="_blank"><i
-                                            class="fab fa-linkedin me-2"></i>linkedin.com/in/viren-bhalgamiya</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-
-        </main>
-    </div>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Background animation removed: Three.js and Vanta initialization intentionally omitted -->
-    <script src="script.js"></script>
+        <ul class="list" id="list">
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/adaptive-agentic-rag" target="_blank" rel="noopener">Agentic Adaptive RAG</a></h4><p>Picks a retrieval strategy per query, grades its own answers and retries when they are not grounded. Built with @Hiral373.</p><p class="tech">LangGraph, ChromaDB, FastAPI, Docker</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/chennai-metro-agentic-prototype" target="_blank" rel="noopener">Chennai Metro Grievance Agents</a></h4><p>Multilingual prototype where agents triage and route passenger complaints, and escalate critical ones to a human officer.</p><p class="tech">LangGraph, Groq, FAISS, Streamlit</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/Enterprise-ops-management-platform" target="_blank" rel="noopener">Enterprise Operations Agent Platform</a></h4><p>Specialized agents automate internal operations, with a human approval center, role-based access and audit logs.</p><p class="tech">LangGraph, FastAPI, PostgreSQL, Next.js</p></li>
+          <li data-kind="ml"><h4><a href="https://github.com/Virenbhalgamiya/Federated-Anomaly-Detection" target="_blank" rel="noopener">Federated Anomaly Detection</a></h4><p>Measures what differential privacy costs in accuracy: about 0.05 AUC at the tested budgets. Built with @Hiral373.</p><p class="tech">PyTorch, Opacus, VAE</p></li>
+          <li data-kind="ml"><h4><a href="https://github.com/Virenbhalgamiya/gnn-particle-tracking" target="_blank" rel="noopener">GNN Particle Track Segmentation</a></h4><p>Graph neural network that reconstructs 3D particle trajectories from detector hits. Built with @Hiral373.</p><p class="tech">PyTorch, Graph Neural Networks</p></li>
+          <li data-kind="sys"><h4><a href="https://github.com/Virenbhalgamiya/Device-Diagnostic-Log-Parser" target="_blank" rel="noopener">Device Diagnostic Log Parser</a></h4><p>C++17 command-line tool that streams, validates and aggregates diagnostic logs, then stores summaries in SQLite.</p><p class="tech">C++17, CMake, SQLite</p></li>
+          <li data-kind="sys"><h4><a href="https://github.com/Virenbhalgamiya/High-Performance-Order-Matching-Engine" target="_blank" rel="noopener">Order Matching Engine</a></h4><p>Limit order book with price-time priority matching, a TCP order gateway and market-data publishing.</p><p class="tech">C++20, CMake, TCP</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/CodeBuddy" target="_blank" rel="noopener">CodeBuddy</a></h4><p>Virtual teaching assistant that explains code and errors, and guides learners instead of handing over answers.</p><p class="tech">React, Node.js, Groq, NLP</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/Collaborative-Research-Agent" target="_blank" rel="noopener">Collaborative Research Agent</a></h4><p>Fetches and summarizes arXiv papers, detects contradictions between them and maps them as a graph.</p><p class="tech">Transformers, Streamlit, NetworkX</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/langchain_chatbot" target="_blank" rel="noopener">LangChain Chatbot</a></h4><p>Multi-page chatbot collection with memory, internet access, and document, SQL and website integrations.</p><p class="tech">LangChain, Streamlit, Docker</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/AI-agent-for-cyber-security" target="_blank" rel="noopener">AI Agent for Cyber Security</a></h4><p>Agent framework for vulnerability scanning, alert triage and threat-intelligence enrichment.</p><p class="tech">Python, Agents, Security</p></li>
+          <li data-kind="ai"><h4><a href="https://github.com/Virenbhalgamiya/Chatbot_using_Langchain_with_memory" target="_blank" rel="noopener">LangChain Gemini Chatbot</a></h4><p>Notebook chatbot with multi-session message history, prompt templates and message trimming.</p><p class="tech">LangChain, Google Gemini</p></li>
+          <li data-kind="sys"><h4><a href="https://github.com/Virenbhalgamiya/Expense-Management-System-with-AI-Insights" target="_blank" rel="noopener">Expense Management with AI Insights</a></h4><p>Full-stack expense tracking and approvals, with AI spending analysis and role-based dashboards.</p><p class="tech">FastAPI, PostgreSQL, React, Groq</p></li>
+          <li data-kind="ml"><h4><a href="https://github.com/Virenbhalgamiya/Recommendfy-Project" target="_blank" rel="noopener">Recommendfy</a></h4><p>E-commerce recommender with content-based, collaborative and hybrid strategies, served in a Flask app.</p><p class="tech">Flask, scikit-learn, TensorFlow</p></li>
+          <li data-kind="ml"><h4><a href="https://github.com/Virenbhalgamiya/Customer-Segmentation" target="_blank" rel="noopener">Customer Segmentation</a></h4><p>K-means clustering of mall customers, validated with elbow, silhouette and gap statistic methods.</p><p class="tech">K-means, Pandas, Matplotlib</p></li>
+          <li data-kind="ml"><h4><a href="https://github.com/Virenbhalgamiya/Multilingual-Sentiment-analysis-dashboard" target="_blank" rel="noopener">Multilingual Sentiment Analysis</a></h4><p>Compares TF-IDF with Naive Bayes against an LSTM for multilingual text, with a results dashboard.</p><p class="tech">TensorFlow, scikit-learn, NLTK</p></li>
+          <li data-kind="ml"><h4><a href="https://github.com/Virenbhalgamiya/aadhaar-demographic-update-analysis" target="_blank" rel="noopener">Aadhaar Demographic Update Analysis</a></h4><p>Cleans and visualizes demographic update data to surface trends by age, gender and region.</p><p class="tech">Pandas, Matplotlib, Seaborn</p></li>
+          <li data-kind="sys"><h4>Inventory Management</h4><p>MERN inventory system with full create, read, update and delete for product records.</p><p class="tech">MongoDB, Express, React, Node.js</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band pale skills" id="skills">
+      <div>
+        <h2>Skills</h2>
+        <dl><div><dt>AI and LLM</dt><dd>LLMs, LangChain, LangGraph, RAG, vector databases, MCP, multi-agent systems, tool and function calling, structured outputs, prompt engineering, LLM evaluation, agent memory, AgentOps, human-in-the-loop systems, OpenAI and Anthropic APIs</dd></div><div><dt>Machine learning and NLP</dt><dd>PyTorch, TensorFlow, scikit-learn, Hugging Face, Transformers, fine-tuning, deep learning architectures</dd></div><div><dt>Programming and CS</dt><dd>Python (NumPy, Pandas), C++, SQL, JavaScript, data structures and algorithms, system design, distributed systems</dd></div><div><dt>Backend</dt><dd>FastAPI, Django, REST APIs, microservices, API design, Linux</dd></div><div><dt>Data platforms and databases</dt><dd>Databricks (Unity Catalog, Genie), PostgreSQL, Microsoft SQL Server, Redis, MongoDB, SQLite</dd></div><div><dt>Cloud and deployment</dt><dd>Microsoft Azure, AWS (S3), GCP, Docker, Docker Compose, Kubernetes, GitHub Actions, CI/CD</dd></div><div><dt>Engineering practice</dt><dd>PyTest, Google Test, code reviews, agile, Git, Copilot Studio, ChatGPT Codex, Cursor</dd></div></dl>
+      </div>
+      <canvas id="globe" aria-hidden="true"></canvas>
+    </section>
+
+    <section class="band red" id="contact">
+      <h2>Let’s work together</h2>
+      <p class="lead">Open to AI/ML, backend, GenAI, software and data roles in the EU, the US or remote. Based in India.</p>
+      <a class="mail" href="mailto:virubhalgamiya@gmail.com">virubhalgamiya@gmail.com</a>
+      <p class="actions"><a class="btn" href="tel:+919624866176">+91 9624866176</a><a class="btn" href="https://www.linkedin.com/in/viren-bhalgamiya/" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/Virenbhalgamiya" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://leetcode.com/u/viren_1712/" target="_blank" rel="noopener">LeetCode</a></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
-
 </html>

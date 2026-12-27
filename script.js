@@ -1,488 +1,216 @@
-/*
-    script.js
-    - Smooth scroll
-    - IntersectionObserver reveal with stagger
-    - Parallax hero mousemove
-    - Fetch README excerpts from GitHub raw URLs for each project card
-    - Form stub handling
-*/
+/* Navigation, project filters, and three depth effects:
+   the hero logo (Three.js), the featured project art and the skills globe. */
+{
+  const root = document.documentElement;
+  root.classList.add('js');
+  const $ = s => document.querySelector(s);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches;
+  const dpr = () => Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
 
-document.addEventListener('DOMContentLoaded', () => {
-    initSmoothScroll();
-    initReveal();
-    initParallax();
-    initTilt();
-    initHeroParticles();
-    populateProjects();
-    initContactForm();
-    // removed section routing to allow normal vertical stacking and scrolling
-    // initialize mobile toggling navbar behavior
-    (function initMobileToggleNavbar(){
-        var mobileNav = document.getElementById('mobileNav');
-        if (!mobileNav) return;
-        mobileNav.addEventListener('show.bs.collapse', function(){ document.body.classList.add('mobile-nav-open'); });
-        mobileNav.addEventListener('hidden.bs.collapse', function(){ document.body.classList.remove('mobile-nav-open'); });
-        // ensure clicking links inside closes the collapse (bootstrap provides data-bs-toggle but add safety)
-        var links = mobileNav.querySelectorAll('.nav-link');
-        links.forEach(function(l){ l.addEventListener('click', function(){ var inst = bootstrap.Collapse.getInstance(mobileNav); if (inst) inst.hide(); }); });
-        // on resize remove class when viewport becomes desktop
-        window.addEventListener('resize', function(){ if (window.innerWidth > 992) document.body.classList.remove('mobile-nav-open'); });
-    })();
-    initSidebarSpy();
-    initMobileNavSidebarToggle();
-});
+  // Menu
+  const btn = $('#menu-btn'), menu = $('#menu');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close' : 'Menu';
+  };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); }
+  });
 
-// Hide sidebar while mobile top-nav collapse is open, restore on close if viewport allows
-function initMobileNavSidebarToggle(){
-    const collapseEl = document.getElementById('mobileNav');
-    const sidebar = document.querySelector('aside.sidebar');
-    if(!collapseEl || !sidebar) return;
-    // toggle a body class instead of manipulating inline styles to avoid flicker
-    // add class immediately to avoid flicker; measure height after collapse fully shown
-    collapseEl.addEventListener('show.bs.collapse', ()=>{
-        document.body.classList.add('mobile-nav-open');
-    });
-    collapseEl.addEventListener('shown.bs.collapse', ()=>{
-        try{
-            const h = collapseEl.getBoundingClientRect().height || 0;
-            // keep a small gap so the hero sits just below the navbar (not too far)
-            const GAP = 4; // px
-            const padding = Math.max(0, h - GAP);
-            const container = document.querySelector('.portfolio-container');
-            if(container){ container.style.paddingTop = padding + 'px'; }
-        }catch(e){ /* ignore measurement errors */ }
-    });
-    // use 'hidden' event to remove the class after collapse fully closes and restore layout
-    collapseEl.addEventListener('hidden.bs.collapse', ()=>{
-        document.body.classList.remove('mobile-nav-open');
-        const container = document.querySelector('.portfolio-container');
-        if(container){ container.style.paddingTop = ''; }
-    });
-
-    // ensure the class is removed if viewport is resized to desktop sizes
-    window.addEventListener('resize', ()=>{
-        if(window.matchMedia('(min-width:993px)').matches){
-            document.body.classList.remove('mobile-nav-open');
-            const container = document.querySelector('.portfolio-container');
-            if(container){ container.style.paddingTop = ''; }
-        }
-    }, {passive:true});
-
-    // also add immediate class on the toggle button press to avoid timing flicker
-    const toggles = document.querySelectorAll('[data-bs-target="#mobileNav"]');
-    toggles.forEach(btn=>{
-        btn.addEventListener('pointerdown', (e)=>{
-            // if collapse is currently closed, add class immediately so sidebar is hidden
-            if(!collapseEl.classList.contains('show')){
-                document.body.classList.add('mobile-nav-open');
-            }
-        });
-    });
-}
-
-// Highlight sidebar nav items based on scroll position
-function initSidebarSpy(){
-    // Adapted to sidebar links
-    const links = Array.from(document.querySelectorAll('.sidebar .nav-link'));
-    if(!links.length) return;
-    const sections = links.map(l=> document.querySelector(l.getAttribute('href')) ).filter(Boolean);
-    const observer = new IntersectionObserver((entries)=>{
-        entries.forEach(entry=>{
-            if(entry.isIntersecting){
-                const id = `#${entry.target.id}`;
-                links.forEach(l=> l.classList.toggle('active', l.getAttribute('href')===id));
-            }
-        });
-    },{threshold:0.55});
-    sections.forEach(s=> observer.observe(s));
-
-    // click -> set active immediately
-    links.forEach(l=> l.addEventListener('click', ()=>{
-        links.forEach(x=> x.classList.remove('active'));
-        l.classList.add('active');
-    }));
-}
-
-// Smooth scroll for local anchors
-function initSmoothScroll(){
-    document.querySelectorAll('a[href^="#"]').forEach(a=>{
-        a.addEventListener('click', e=>{
-            const href = a.getAttribute('href');
-            if(href.length>1){
-                e.preventDefault();
-                const el = document.querySelector(href);
-                if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
-            }
-        })
-    })
-}
-
-// Show/hide sections driven by top-nav clicks.
-function initSectionRouting(){
-    // treat both header and section elements with ids as routable targets (includes #hero)
-    const routables = Array.from(document.querySelectorAll('header[id], section[id]'));
-    if(!routables.length) return;
-
-    // Hide all routable sections except hero initially
-    routables.forEach(s=>{
-        if(s.id !== 'hero') s.classList.add('hidden-section');
-    });
-
-    // If a hash is present and matches a routable, show it on load
-    const initialHash = (location.hash || '').replace('#','');
-    if(initialHash){
-        const target = document.getElementById(initialHash);
-        if(target) showSection(initialHash, {replaceState:true});
+  // Current section in the header
+  const spy = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      const a = menu.querySelector(`a[href="#${target.id}"]`);
+      if (isIntersecting) a?.setAttribute('aria-current', 'true'); else a?.removeAttribute('aria-current');
     }
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
 
-    // Expose click handling for nav links (top-nav)
-    document.querySelectorAll('.top-nav .nav-link').forEach(a=>{
-        a.addEventListener('click', e=>{
-            e.preventDefault();
-            const id = a.getAttribute('href').replace('#','');
-            showSection(id);
-        });
+  // Project filters
+  const filters = $('#filters');
+  filters.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    for (const x of filters.children) x.setAttribute('aria-pressed', x === b);
+    for (const li of $('#list').children) li.hidden = b.dataset.show !== 'all' && li.dataset.kind !== b.dataset.show;
+  });
+
+  // Featured art follows the mouse
+  if (!calm && !touch) document.querySelectorAll('.art').forEach(art => {
+    art.addEventListener('pointermove', e => {
+      const r = art.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+      art.style.cssText = `--ry:${x * 16}deg;--rx:${-y * 12}deg;--px:${x};--py:${y}`;
     });
+    art.addEventListener('pointerleave', () => { art.style.cssText = ''; });
+  });
 
-    // Brand click should show hero (bring back hero view)
-    const brand = document.querySelector('.top-nav .nav-brand a');
-    if(brand){
-        brand.addEventListener('click', e=>{
-            e.preventDefault();
-            showSection('hero');
-        });
-    }
-}
+  // Runs draw(seconds) only while el is on screen and the tab is visible.
+  // With reduced motion it draws on request instead of continuously.
+  const loop = (el, draw) => {
+    let id = 0, seen = false, last = 0, t = 0;
+    const tick = now => {
+      t += Math.min((now - last) / 1000, .05); last = now;
+      draw(t);
+      id = requestAnimationFrame(tick);
+    };
+    const update = () => {
+      cancelAnimationFrame(id); id = 0;
+      if (!seen || document.hidden) return;
+      if (calm) draw(0); else { last = performance.now(); id = requestAnimationFrame(tick); }
+    };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; update(); }).observe(el);
+    document.addEventListener('visibilitychange', update);
+    return () => { if (seen && !id) draw(t); };
+  };
 
-function showSection(id, opts={replaceState:false}){
-    if(!id) return;
-    const routables = Array.from(document.querySelectorAll('header[id], section[id]'));
-    const target = document.getElementById(id);
-    if(!target) return;
-
-    // hide all routable sections
-    routables.forEach(s=> s.classList.add('hidden-section'));
-
-    // reveal target
-    target.classList.remove('hidden-section');
-
-    // update history (optional)
-    try{
-        const url = `#${id}`;
-        if(opts.replaceState) history.replaceState(null,'',url); else history.pushState(null,'',url);
-    }catch(e){}
-
-    // update top-nav active state
-    const links = Array.from(document.querySelectorAll('.top-nav .nav-link'));
-    links.forEach(l=> l.classList.toggle('active', l.getAttribute('href') === `#${id}`));
-
-    // ensure visible and run reveal animations
-    target.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-// IntersectionObserver reveal with support for staggered children
-function initReveal(){
-    const observer = new IntersectionObserver((entries)=>{
-        entries.forEach(entry=>{
-            if(entry.isIntersecting){
-                entry.target.classList.add('active');
-            }
-        });
-    },{threshold:0.12});
-
-    const reveals = Array.from(document.querySelectorAll('.reveal'));
-    reveals.forEach((el,i)=>{
-        // additive stagger via inline transition-delay
-        el.style.transitionDelay = `${(i % 6) * 60}ms`;
-        observer.observe(el);
+  // Drag to rotate; vertical swipes still scroll the page.
+  const drag = (el, turn) => {
+    let p = null;
+    el.addEventListener('pointerdown', e => { p = [e.clientX, e.clientY]; el.setPointerCapture(e.pointerId); });
+    el.addEventListener('pointermove', e => {
+      if (!p) return;
+      turn((e.clientX - p[0]) * .008, (e.clientY - p[1]) * .008);
+      p = [e.clientX, e.clientY];
     });
-}
+    const end = () => { p = null; };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    return () => !!p;
+  };
 
-// Subtle parallax on hero based on mouse move (desktop)
-function initParallax(){
-    const hero = document.querySelector('.hero-section');
-    if(!hero) return;
-    hero.addEventListener('mousemove', e=>{
-        const w = hero.offsetWidth; const h = hero.offsetHeight;
-        const x = (e.clientX - hero.getBoundingClientRect().left) / w - 0.5;
-        const y = (e.clientY - hero.getBoundingClientRect().top) / h - 0.5;
-        document.querySelectorAll('.hero-layer').forEach((layer,idx)=>{
-            const depth = (idx+1) * 8;
-            layer.style.transform = `translate3d(${ -x*depth }px, ${ -y*depth }px, 0)`;
-        });
+  // Hero: the logo in 3D with a team of agents passing messages around it
+  const hero = async () => {
+    const stage = $('#stage');
+    const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, .1, 60);
+    scene.add(new T.HemisphereLight(0xffffff, 0xb9aeb4, 2.2));
+    const sun = new T.DirectionalLight(0xffffff, 3.2);
+    sun.position.set(-4, 6, 7);
+    scene.add(sun);
+    const red = new T.MeshStandardMaterial({ color: 0xd81e2a, roughness: .38 });
+    const ink = new T.MeshStandardMaterial({ color: 0x17171b, roughness: .3, metalness: .15 });
+
+    const poly = pts => new T.Shape(pts.map(p => new T.Vector2(...p)));
+    const solid = (shape, depth, mat) => {
+      const g = new T.ExtrudeGeometry(shape, { depth, bevelSize: .04, bevelThickness: .05, bevelSegments: 3 });
+      g.translate(0, 0, -depth / 2);
+      return new T.Mesh(g, mat);
+    };
+    const ring = r => [[0, r], [r, 0], [0, -r], [-r, 0]];
+    const frame = poly(ring(1.95));
+    frame.holes.push(new T.Path(ring(1.68).reverse().map(p => new T.Vector2(...p))));
+    const logo = new T.Group();
+    logo.add(solid(frame, .5, red));
+    logo.add(solid(poly([[-.62, .75], [-.28, .75], [.02, -.3], [.42, .95], [.7, .95], [.14, -.85], [-.16, -.85]]), .34, ink));
+    scene.add(logo);
+
+    const names = ['Plan', 'Retrieve', 'Use tools', 'Evaluate', 'Approve'], n = names.length;
+    const team = new T.Group();
+    scene.add(team);
+    const gem = new T.OctahedronGeometry(.24);
+    const nodes = names.map((name, i) => {
+      const mesh = new T.Mesh(gem, i === n - 1 ? red : ink), label = document.createElement('span');
+      label.textContent = name;
+      stage.append(label);
+      team.add(mesh);
+      return { mesh, label };
     });
+    // Edges: each agent to the next one, and to the centre
+    const pairs = nodes.flatMap((_, i) => [[i, (i + 1) % n], [i, -1]]);
+    const line = new T.BufferGeometry();
+    line.setAttribute('position', new T.BufferAttribute(new Float32Array(pairs.length * 6), 3));
+    const lines = new T.LineSegments(line, new T.LineBasicMaterial({ color: 0x111114, transparent: true, opacity: .35 }));
+    lines.frustumCulled = false;
+    team.add(lines);
+    const dot = new T.SphereGeometry(.065, 12, 8);
+    const pulses = pairs.map(() => { const m = new T.Mesh(dot, red); team.add(m); return m; });
 
-    // scroll-based parallax (subtle)
-    const layers = document.querySelectorAll('.hero-layer');
-    window.addEventListener('scroll', ()=>{
-        const rect = hero.getBoundingClientRect();
-        const pct = Math.min(Math.max(-rect.top / window.innerHeight, 0), 1);
-        layers.forEach((layer, idx)=>{
-            const depth = (idx+1) * 28;
-            layer.style.transform = `translate3d(0, ${-pct * depth}px, 0)`;
-        });
-    }, {passive:true});
-}
-
-// Simple tilt effect for cards and glass elements
-function initTilt(){
-    const tiltEls = document.querySelectorAll('.project-card, .skill-card, .profile-card, .glass-card');
-    tiltEls.forEach(el=>{
-        el.style.transformStyle = 'preserve-3d';
-        el.addEventListener('mousemove', (e)=>{
-            const rect = el.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width;
-            const y = (e.clientY - rect.top) / rect.height;
-            const rx = (y - 0.5) * 8; // rotateX
-            const ry = (x - 0.5) * -10; // rotateY
-            el.style.transform = `perspective(900px) translateZ(0) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-            el.style.transition = 'transform 0.12s ease-out';
-        });
-        el.addEventListener('mouseleave', ()=>{
-            el.style.transform = '';
-            el.style.transition = 'transform 0.6s cubic-bezier(.2,.9,.2,1)';
-        });
+    let w = 1, h = 1, yaw = 0, pitch = 0, px = 0, py = 0;
+    const zero = new T.Vector3(), v = new T.Vector3();
+    const draw = t => {
+      if (!held()) { yaw *= .97; pitch *= .97; }
+      logo.rotation.set(Math.sin(t * .5) * .1 + pitch + py * .15, -.45 + Math.sin(t * .6) * .4 + yaw + px * .3, 0);
+      team.rotation.set(.32 + pitch * .5 + py * .08, yaw * .6 + px * .12, -.14);
+      nodes.forEach(({ mesh }, i) => {
+        const a = i / n * Math.PI * 2 + t * .16 + .5;
+        mesh.position.set(Math.cos(a) * 2.75, Math.sin(a * 2 + t * .3) * .75, Math.sin(a) * 2.75);
+        mesh.rotation.y = t + i;
+      });
+      const at = i => i < 0 ? zero : nodes[i].mesh.position, pos = line.attributes.position;
+      pairs.forEach(([a, b], i) => {
+        pos.setXYZ(i * 2, ...at(a)); pos.setXYZ(i * 2 + 1, ...at(b));
+        pulses[i].position.lerpVectors(at(a), at(b), (t * .4 + i * .37) % 1);
+      });
+      pos.needsUpdate = true;
+      renderer.render(scene, camera);
+      for (const { mesh, label } of nodes) {
+        mesh.getWorldPosition(v);
+        const front = v.z > -.6;
+        v.project(camera);
+        const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+        label.style.transform = `translate(${x}px,${y + 18}px) translateX(-50%)`;
+        label.style.opacity = front ? 1 : 0;
+      }
+    };
+    const held = drag(stage, (x, y) => {
+      yaw += x; pitch = Math.max(-.7, Math.min(.7, pitch + y)); redraw();
     });
-}
-
-// Create a soft particle canvas inside the hero section
-function initHeroParticles(){
-    const hero = document.querySelector('.hero-section');
-    if(!hero) return;
-    const canvas = document.createElement('canvas');
-    canvas.className = 'hero-canvas';
-    hero.appendChild(canvas);
-    const ctx = canvas.getContext('2d');
-    let w=0,h=0,particles=[];
-    function resize(){ w = canvas.width = hero.offsetWidth; h = canvas.height = hero.offsetHeight; }
-    function createParticles(){
-        particles = [];
-        const count = Math.min(40, Math.floor((w*h)/60000));
-        for(let i=0;i<count;i++){
-            particles.push({ x: Math.random()*w, y: Math.random()*h, r: 10+Math.random()*44, vx:(Math.random()-0.5)*0.12, vy:-0.02-Math.random()*0.2, alpha:0.06+Math.random()*0.14, hue:250+Math.random()*120 });
-        }
-    }
-    function draw(){
-        ctx.clearRect(0,0,w,h);
-        particles.forEach(p=>{
-            p.x += p.vx; p.y += p.vy;
-            if(p.y + p.r < -60) p.y = h + p.r;
-            if(p.x - p.r > w + 60) p.x = -p.r;
-            const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
-            g.addColorStop(0, `hsla(${p.hue},85%,66%,${p.alpha})`);
-            g.addColorStop(1, `hsla(${p.hue},85%,60%,0)`);
-            ctx.fillStyle = g;
-            ctx.fillRect(p.x - p.r, p.y - p.r, p.r*2, p.r*2);
-        });
-        requestAnimationFrame(draw);
-    }
-    resize(); createParticles(); draw();
-    window.addEventListener('resize', ()=>{ resize(); createParticles(); }, {passive:true});
-}
-
-// Cursor follower - subtle blurred circle
-// Cursor follower removed — functionality intentionally disabled.
-
-// Fetch README excerpts from GitHub raw URLs.
-// Tries 'main' then 'master'. If fails, shows placeholder.
-async function fetchReadme(owner, repo){
-    const branches = ['main','master'];
-    for(const b of branches){
-        const url = `https://raw.githubusercontent.com/${owner}/${repo}/${b}/README.md`;
-        try{
-            const res = await fetch(url);
-            if(!res.ok) continue;
-            const text = await res.text();
-            return text;
-        }catch(err){
-            // continue to next branch
-        }
-    }
-    return null;
-}
-
-// Limit excerpt lines and sanitize basic markdown
-function getExcerpt(text, maxLines=6){
-    if(!text) return 'README not available — open the repo to view full docs.';
-    const lines = text.split(/\r?\n/).filter(l=>l.trim().length>0);
-    const excerpt = lines.slice(0,maxLines).map(l=>{
-        // remove markdown headings and images for compact display
-        return l.replace(/^#{1,6}\s*/,'').replace(/!\[.*?\]\(.*?\)/g,'').replace(/\[(.*?)\]\(.*?\)/g,'$1');
-    }).join(' ');
-    return excerpt;
-}
-
-// Populate projects on page: fetch README and add tech badges & links
-async function populateProjects(){
-    const cards = document.querySelectorAll('#project-list .project-card');
-    for(const card of cards){
-        const owner = card.dataset.owner;
-        const repo = card.dataset.repo;
-        const tech = card.dataset.tech || '';
-        const openBtn = card.querySelector('.open-repo');
-        const iconLink = card.querySelector('.repo-icon');
-        // summary element: prefer curated .project-summary, fallback to .project-excerpt
-        const excerptEl = card.querySelector('.project-summary') || card.querySelector('.project-excerpt');
-        const techList = card.querySelector('.tech-list');
-
-        const repoUrl = `https://github.com/${owner}/${repo}`;
-        if(openBtn){ openBtn.href = repoUrl; }
-        if(iconLink){ iconLink.href = repoUrl; }
-
-        // Render tech badges (clear existing to avoid duplicates) with small staggered entrance
-        if(techList){
-            techList.innerHTML = '';
-            tech.split(',').map(t=>t.trim()).filter(Boolean).forEach((t, idx)=>{
-                const b = document.createElement('span');
-                b.className = 'badge rounded-pill me-1';
-                b.textContent = t;
-                b.style.opacity = '0';
-                b.style.transform = 'translateY(8px)';
-                b.style.transition = 'transform .36s cubic-bezier(.2,.9,.2,1),opacity .36s';
-                setTimeout(()=>{ b.style.opacity = '1'; b.style.transform = 'translateY(0)'; }, 100 * idx);
-                techList.appendChild(b);
-            });
-        }
-
-        // If the card still contains the 'Loading README' placeholder, fetch README as fallback.
-        const needFetch = excerptEl && /Loading README|README not available|README not found/i.test(excerptEl.textContent);
-        if(needFetch){
-            try{
-                const md = await fetchReadme(owner,repo);
-                if(md && excerptEl){
-                    excerptEl.textContent = getExcerpt(md,6);
-                } else if(excerptEl){
-                    excerptEl.textContent = 'README not found online. Click to view the repository.';
-                }
-            }catch(err){
-                if(excerptEl) excerptEl.textContent = 'Error loading README — open the repo to view details.';
-            }
-        }
-    }
-}
-
-// Contact form stub (no back-end). Provide UI feedback only.
-function initContactForm(){
-    const form = document.getElementById('contact-form');
-    if(!form) return;
-    form.addEventListener('submit', e=>{
-        e.preventDefault();
-        const btn = form.querySelector('button[type="submit"]');
-        const name = document.getElementById('cname') ? document.getElementById('cname').value.trim() : '';
-        const email = document.getElementById('cemail') ? document.getElementById('cemail').value.trim() : '';
-        const message = document.getElementById('cmessage') ? document.getElementById('cmessage').value.trim() : '';
-        btn.disabled = true; btn.textContent = 'Sending...';
-
-        // If the developer added a client-side EmailJS config, use it to send email.
-        // Place configuration in a client file or in the console as:
-        // window.EMAILJS_CONFIG = { serviceID: 'service_xxx', templateID: 'template_xxx', publicKey: 'user_xxx' }
-        const cfg = window.EMAILJS_CONFIG;
-        if(cfg && window.emailjs){
-            try{ if(cfg.publicKey) emailjs.init(cfg.publicKey); }catch(e){ /* ignore */ }
-            const templateParams = {
-                from_name: name || '(no name)',
-                from_email: email || '(no email)',
-                message: message || '(no message)'
-            };
-            emailjs.send(cfg.serviceID, cfg.templateID, templateParams).then((resp)=>{
-                // success — show confirmation modal with sent state
-                showSimulatedModal({name,email,message,status:'sent'});
-                // restore and reset on modal close
-                document.addEventListener('simModalClosed', ()=>{ btn.disabled=false; btn.textContent='Send Message'; form.reset(); }, { once:true });
-            }).catch(err=>{
-                // on failure, show modal with error and mailto fallback link
-                const mailto = `mailto:${encodeURIComponent('virubhalgamiya@gmail.com')}?subject=${encodeURIComponent('Portfolio contact from '+(name||'Visitor'))}&body=${encodeURIComponent(message+'\n\nFrom: '+(name||'')+' <'+(email||'')+'>')}`;
-                showSimulatedModal({name,email,message,status:'failed',error:err,mailto});
-                document.addEventListener('simModalClosed', ()=>{ btn.disabled=false; btn.textContent='Send Message'; }, { once:true });
-            });
-            return;
-        }
-
-        // No EmailJS configured — show simulated modal and provide mailto fallback
-        const fallbackMailto = `mailto:virubhalgamiya@gmail.com?subject=${encodeURIComponent('Portfolio contact from '+(name||'Visitor'))}&body=${encodeURIComponent(message+'\n\nFrom: '+(name||'')+' <'+(email||'')+'>')}`;
-        showSimulatedModal({name,email,message,status:'simulated',mailto:fallbackMailto});
-        const restore = ()=>{ btn.disabled=false; btn.textContent='Send Message'; form.reset(); };
-        document.addEventListener('simModalClosed', restore, { once:true });
+    if (!touch && !calm) $('.hero').addEventListener('pointermove', e => {
+      px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;
     });
-}
+    const redraw = loop(stage, draw);
+    new ResizeObserver(() => {
+      w = stage.clientWidth; h = stage.clientHeight;
+      camera.aspect = w / h;
+      camera.position.z = Math.max(9.6, 10.4 / camera.aspect + 1.8);
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(dpr());
+      renderer.setSize(w, h, false);
+      draw(0);
+    }).observe(stage);
+    stage.prepend(renderer.domElement);
+    stage.classList.add('live');
+  };
+  // If WebGL or the library is unavailable, the drawn logo stays in place.
+  hero().catch(err => console.warn('3D hero unavailable:', err.message));
 
-// Mobile nav lock removed — no scroll-lock behavior applied.
-
-// Creates and shows a simulated modal with the form values
-function showSimulatedModal({name,email,message,status, error, mailto}){
-    // if already present, update and show
-    let modal = document.querySelector('.sim-modal');
-    if(!modal){
-        modal = document.createElement('div');
-        modal.className = 'sim-modal';
-        modal.innerHTML = `
-            <div class="sim-dialog">
-                <header class="sim-header">
-                    <h3 class="sim-title">Message simulated</h3>
-                    <button class="sim-close" aria-label="Close">×</button>
-                </header>
-                <div class="sim-body">
-                    <p class="sim-note">Message simulated — integrate a backend or form service to send emails.</p>
-                    <div class="sim-content">
-                        <p><strong>Name:</strong> <span class="sim-name"></span></p>
-                        <p><strong>Email:</strong> <span class="sim-email"></span></p>
-                        <p><strong>Message:</strong></p>
-                        <div class="sim-message-box"></div>
-                    </div>
-                </div>
-                <footer class="sim-footer">
-                    <div class="sim-actions" style="display:flex;gap:8px;align-items:center;">
-                        <a class="btn btn-ghost sim-mailto" target="_blank" style="display:none">Open mail client</a>
-                        <button class="btn btn-primary sim-ok">OK</button>
-                    </div>
-                </footer>
-            </div>
-        `;
-        document.body.appendChild(modal);
-
-        // events
-        modal.querySelector('.sim-close').addEventListener('click', ()=> closeSimModal(modal));
-        modal.querySelector('.sim-ok').addEventListener('click', ()=> closeSimModal(modal));
-        modal.addEventListener('click', (e)=>{ if(e.target===modal) closeSimModal(modal); });
-        document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeSimModal(modal); });
-    }
-
-    modal.querySelector('.sim-name').textContent = name || '(no name)';
-    modal.querySelector('.sim-email').textContent = email || '(no email)';
-    const msgBox = modal.querySelector('.sim-message-box');
-    msgBox.textContent = message || '(no message)';
-
-    const title = modal.querySelector('.sim-title');
-    const note = modal.querySelector('.sim-note');
-    const mailBtn = modal.querySelector('.sim-mailto');
-
-    if(status === 'sent'){
-        title.textContent = 'Message sent';
-        note.textContent = 'Your message was sent successfully. Thank you!';
-        mailBtn.style.display = 'none';
-    } else if(status === 'failed'){
-        title.textContent = 'Sending failed';
-        note.textContent = 'There was an error sending your message. You can open your email client to send manually.';
-        if(mailto){ mailBtn.href = mailto; mailBtn.style.display = 'inline-block'; }
-    } else if(status === 'simulated'){
-        title.textContent = 'Message simulated';
-        note.textContent = 'No mail service configured. You can open your email client or configure EmailJS for direct sending.';
-        if(mailto){ mailBtn.href = mailto; mailBtn.style.display = 'inline-block'; }
-    } else {
-        // default simulated
-        title.textContent = 'Message simulated';
-        note.textContent = 'Message simulated — integrate a backend or form service to send emails.';
-        if(mailto){ mailBtn.href = mailto; mailBtn.style.display = 'inline-block'; }
-    }
-
-    modal.classList.add('open');
-}
-
-function closeSimModal(modal){
-    if(!modal) modal = document.querySelector('.sim-modal');
-    if(!modal) return;
-    modal.classList.remove('open');
-    // emit event so caller can restore UI
-    const ev = new CustomEvent('simModalClosed');
-    document.dispatchEvent(ev);
+  // Skills globe
+  const globe = $('#globe'), g = globe.getContext('2d');
+  const words = ['Python', 'LangGraph', 'LangChain', 'RAG', 'MCP', 'FastAPI', 'PyTorch', 'Docker', 'PostgreSQL', 'Databricks', 'Azure', 'AWS', 'GCP', 'Kubernetes', 'Redis', 'MongoDB', 'TensorFlow', 'Hugging Face', 'C++', 'SQL', 'Django', 'Fine-tuning', 'LLM evaluation', 'Multi-agent', 'scikit-learn', 'CI/CD'];
+  const pts = words.map((word, i) => {
+    const y = 1 - (i + .5) / words.length * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    return { word, x: Math.cos(a) * r, y, z: Math.sin(a) * r, red: i % 5 === 1 };
+  });
+  let size = 0, ay = 0, ax = -.25;
+  const paint = t => {
+    const R = size * .43, a = ay + t * .18, cy = Math.cos(a), sy = Math.sin(a), cx = Math.cos(ax), sx = Math.sin(ax);
+    g.setTransform(dpr(), 0, 0, dpr(), 0, 0);
+    g.clearRect(0, 0, size, size);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    pts.map(p => {
+      const x = p.x * cy + p.z * sy, z0 = p.z * cy - p.x * sy;
+      return { p, x, y: p.y * cx - z0 * sx, z: z0 * cx + p.y * sx };
+    }).sort((m, n) => m.z - n.z).forEach(({ p, x, y, z }) => {
+      const k = 1 / (1.55 - z * .45);
+      g.globalAlpha = .16 + (z + 1) / 2 * .84;
+      g.fillStyle = p.red ? '#d81e2a' : '#111114';
+      g.font = `750 ${Math.max(11, size * .05 * k)}px Archivo, Arial, sans-serif`;
+      g.fillText(p.word, size / 2 + x * R * k * 1.25, size / 2 + y * R * k * 1.25);
+    });
+    g.globalAlpha = 1;
+  };
+  const repaint = loop(globe, paint);
+  drag(globe, (x, y) => { ay += x; ax = Math.max(-1, Math.min(1, ax - y)); repaint(); });
+  new ResizeObserver(() => {
+    size = globe.clientWidth;
+    globe.width = globe.height = Math.round(size * dpr());
+    paint(0);
+  }).observe(globe);
+  document.fonts?.ready.then(repaint);
 }
