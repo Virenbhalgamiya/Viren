@@ -52,7 +52,7 @@
 
   // Looping pictures run only while visible
   const playing = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)));
-  document.querySelectorAll('.art, .spin').forEach(el => playing.observe(el));
+  document.querySelectorAll('.art').forEach(el => playing.observe(el));
 
   // Runs draw(seconds) only while el is on screen and the tab is visible.
   // With reduced motion it draws on request instead of continuously.
@@ -99,7 +99,7 @@
   tone();
 
   /* Hero: a swarm of small diamonds forms the V from the logo. Scrolling turns it into
-     a network, then a tick, and finally moves the camera through the red frame. */
+     a network, then a tick, and finally moves the camera through the frame. */
   const hero = async () => {
     const stage = $('#stage'), door = $('#door'), said = door.firstElementChild;
     const beats = [...document.querySelectorAll('.beat')];
@@ -109,11 +109,13 @@
     const scene = new T.Scene(), FOV = 35, tan = Math.tan(FOV / 2 * Math.PI / 180);
     const camera = new T.PerspectiveCamera(FOV, 1, .1, 60);
 
-    // A small studio of light strips gives the lacquered frame its reflections
+    // A small studio of light strips gives the chrome frame its reflections
     const studio = new T.Scene();
-    studio.background = new T.Color(0x0b0506);
-    [[-5, 3, 3, 1.2, 7, 14], [5, 1, 4, .7, 8, 9], [0, 6, 0, 8, 1.4, 7], [2, -5, 3, 5, .6, 3]].forEach(([x, y, z, a, b, k]) => {
-      const m = new T.Mesh(new T.PlaneGeometry(a, b), new T.MeshBasicMaterial({ color: new T.Color(k, k, k), side: T.DoubleSide }));
+    studio.background = new T.Color(0x1a2380);
+    // position, size, colour (values above 1 are brighter than white)
+    [[-5, 3, 3, 1.6, 8, [5, 12, 16]], [5, 1, 4, 1.2, 9, [14, 6, 13]], [0, 6, 0, 9, 2, [14, 14, 16]], [2, -5, 3, 7, 1.2, [3, 4, 18]], [-3, -4, 4, 3, .8, [16, 9, 7]],
+     [-5, 1, 9, 7, 9, [.04, .5, .95]], [4, 3, 9, 6, 7, [.8, .12, .62]], [2, -5, 9, 9, 4, [.2, .16, 1.3]]].forEach(([x, y, z, a, b, c]) => {
+      const m = new T.Mesh(new T.PlaneGeometry(a, b), new T.MeshBasicMaterial({ color: new T.Color(...c), side: T.DoubleSide }));
       m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
     });
     const pm = new T.PMREMGenerator(renderer);
@@ -129,7 +131,7 @@
     shape.holes.push(new T.Path(ring(1.7).reverse().map(p => new T.Vector2(...p))));
     const fg = new T.ExtrudeGeometry(shape, { depth: .42, bevelSize: .035, bevelThickness: .045, bevelSegments: 4 });
     fg.translate(0, 0, -.21);
-    const frame = new T.Mesh(fg, new T.MeshPhysicalMaterial({ color: 0xd0101d, roughness: .28, clearcoat: 1, clearcoatRoughness: .06 }));
+    const frame = new T.Mesh(fg, new T.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .16, iridescence: .7, iridescenceIOR: 1.5, iridescenceThicknessRange: [260, 260] }));
     scene.add(frame);
 
     // Swarm
@@ -162,8 +164,16 @@
         m: new T.Matrix4().makeRotationFromEuler(new T.Euler(rnd(3), rnd(3), rnd(3))).elements
       };
     });
-    const white = new T.Color(0xffffff), hot = new T.Color(0xe01824);
-    bits.forEach((b, i) => swarm.setColorAt(i, i % 7 === 0 ? hot : white));
+    const tones = [0xffffff, 0xffffff, 0xffffff, 0x7fdcff, 0xffffff, 0xffb8dc, 0xc9d2ff].map(c => new T.Color(c));
+    bits.forEach((b, i) => swarm.setColorAt(i, tones[i % 7]));
+
+    // A tunnel of thin diamonds behind the frame
+    const loopGeo = new T.BufferGeometry().setFromPoints(ring(1.95).map(p => new T.Vector3(...p, 0)));
+    const tunnel = Array.from({ length: 9 }, (_, i) => {
+      const l = new T.LineLoop(loopGeo, new T.LineBasicMaterial({ color: 0xaebcff, transparent: true }));
+      scene.add(l);
+      return l;
+    });
 
     const clamp = x => Math.min(1, Math.max(0, x));
     const ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
@@ -192,12 +202,20 @@
 
       // Camera: slides to the middle, then through the frame
       const dist = base * Math.pow(.35 / base, fly);
-      const ox = wide ? w * .22 * (1 - centre) : 0, oy = lift * (1 - centre);
+      const ox = wide ? w * .245 * (1 - centre) : 0, oy = lift * (1 - centre);
       camera.setViewOffset(w, h, -ox, -oy, w, h);
       camera.position.set(0, 0, dist);
       const calmDown = 1 - centre;
       frame.rotation.set((Math.sin(t * .5) * .08 + py * .12) * calmDown, ease(.08, .74, p) * Math.PI * 2 + (-.42 + Math.sin(t * .4) * .22 + px * .3 + yaw) * calmDown, 0);
       frame.visible = dist > .55;
+      tunnel.forEach((l, i) => {
+        const d = (i + 1 - t * .35 % 1 + 9) % 9;   // drifts slowly towards the viewer
+        l.position.z = -.4 - d * 1.1;
+        l.rotation.set(frame.rotation.x * .6, frame.rotation.y > 1 ? 0 : (-.42 + Math.sin(t * .4) * .22 + px * .3 + yaw) * calmDown * .7, d * .06);
+        l.scale.setScalar(1 + d * .16);
+        l.material.opacity = (1 - d / 9) * Math.min(1, d) * .5 * (1 - ease(.66, .74, p)) * ease(.3, 1.6, t);
+        l.visible = l.material.opacity > .01;
+      });
       swarm.rotation.set(py * .1 * calmDown, (-.3 + Math.sin(t * .4) * .22 + px * .35 + yaw) * calmDown + net * (1 - tick) * .25, 0);
 
       // Swarm
@@ -253,8 +271,8 @@
       camera.aspect = w / h;
       // On phones the frame takes the space between the header and the name
       const top = $('#intro').offsetTop, room = top - 72;
-      lift = wide ? -h * .05 : 64 + room / 2 - h / 2;
-      const share = Math.min(wide ? .74 : room / h, (wide ? .46 : .82) * w / h);
+      lift = wide ? -h * .045 : 64 + room / 2 - h / 2;
+      const share = Math.min(wide ? .7 : room / h, (wide ? .46 : .82) * w / h);
       base = 3.9 / (2 * tan * share);
       renderer.setPixelRatio(sharp);
       renderer.setSize(w, h, false);
@@ -297,7 +315,7 @@
       const k = 1 / (1.55 - z * .45);
       const hit = lit && lit.includes(p.word.toLowerCase());
       g.globalAlpha = hit ? 1 : (.1 + ((z + 1) / 2) ** 1.6 * .9) * (lit ? .3 : 1);
-      g.fillStyle = hit ? '#d81e2a' : '#111114';
+      g.fillStyle = hit ? '#7fdcff' : '#ffffff';
       g.font = `750 ${Math.max(11, size * .05 * k)}px Archivo, Arial, sans-serif`;
       g.fillText(p.word, size / 2 + x * R * k * 1.25, size / 2 + y * R * k * 1.25);
     });
@@ -311,4 +329,51 @@
     paint(0);
   }).observe(globe);
   document.fonts?.ready.then(repaint);
+
+  // Contact: the swarm comes back as an @ sign, drawn from the site's own typeface
+  const at = $('#at'), c2 = at.getContext('2d');
+  let dots = [], side = 0, spin = 0, ex = -1e4, ey = -1e4;
+  const sample = () => {
+    const S = 240, o = Object.assign(document.createElement('canvas'), { width: S, height: S }), q = o.getContext('2d', { willReadFrequently: true });
+    q.font = '800 230px Archivo, Arial, sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle';
+    q.fillText('@', S / 2, S / 2, S);
+    const px = q.getImageData(0, 0, S, S).data, step = touch ? 7 : 6, out = [];
+    let x0 = S, x1 = 0, y0 = S, y1 = 0;
+    for (let y = 0; y < S; y += step) for (let x = 0; x < S; x += step) if (px[(y * S + x) * 4 + 3] > 120) {
+      out.push([x, y]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    const f = 2 / Math.max(x1 - x0, y1 - y0, 1), a = () => Math.random() - .5;
+    dots = out.flatMap(([x, y], i) => [-1, 1].map(z => ({
+      x: (x - (x0 + x1) / 2) * f + a() * .03, y: (y - (y0 + y1) / 2) * f + a() * .03, z: z * .13 + a() * .06,
+      dx: a() * 5, dy: a() * 5, dz: a() * 5, s: Math.random(), tone: i % 6 === 0 ? 1 : i % 9 === 0 ? 2 : 0
+    })));
+  };
+  const tint = ['#ffffff', '#7fdcff', '#ffb8dc'];
+  const drawAt = t => {
+    if (calm) t = 9;
+    const a = Math.sin(t * .5) * .55 + spin, ca = Math.cos(a), sa = Math.sin(a), R = side * .4;
+    c2.setTransform(dpr(), 0, 0, dpr(), 0, 0);
+    c2.clearRect(0, 0, side, side);
+    dots.map(d => {
+      const k = Math.min(1, Math.max(0, (t - d.s * .8) / 1.3)), away = (1 - k) ** 3;
+      const x = d.x + d.dx * away, y = d.y + d.dy * away + Math.sin(t * 1.4 + d.s * 30) * .008, z = d.z + d.dz * away;
+      const Z = z * ca - x * sa, v = 1 / (1 - Z * .28);
+      return { d, k, Z, v, X: side / 2 + (x * ca + z * sa) * R * v, Y: side / 2 + y * R * v };
+    }).sort((m, n) => m.Z - n.Z).forEach(({ d, k, Z, v, X, Y }) => {
+      const mx = X - ex, my = Y - ey, q = Math.hypot(mx, my), reach = side * .13;
+      if (q < reach) { const f = (reach - q) / (q + 1) * .7; X += mx * f; Y += my * f; }
+      const r = side * (.008 + d.s * .006) * v * k;
+      c2.globalAlpha = Math.min(1, Math.max(.35, .75 + Z * .5));
+      c2.fillStyle = tint[d.tone];
+      c2.beginPath(); c2.moveTo(X, Y - r); c2.lineTo(X + r, Y); c2.lineTo(X, Y + r); c2.lineTo(X - r, Y); c2.fill();
+    });
+  };
+  const reAt = loop(at, drawAt);
+  drag(at, x => { spin += x; reAt(); });
+  if (!touch && !calm) {
+    at.addEventListener('pointermove', e => { ex = e.offsetX; ey = e.offsetY; });
+    at.addEventListener('pointerleave', () => { ex = ey = -1e4; });
+  }
+  new ResizeObserver(() => { side = at.clientWidth; at.width = at.height = Math.round(side * dpr()); reAt(); }).observe(at);
+  (document.fonts?.load('800 230px Archivo') ?? Promise.resolve()).catch(() => {}).then(() => { sample(); reAt(); });
 }
