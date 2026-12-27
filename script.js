@@ -1,5 +1,5 @@
 /* Navigation, project filters, and three depth effects:
-   the hero logo (Three.js), the featured project art and the skills globe. */
+   the hero swarm (Three.js), the featured project art and the skills globe. */
 {
   const root = document.documentElement;
   root.classList.add('js');
@@ -24,11 +24,12 @@
   // Current section in the header
   const spy = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
-      const a = menu.querySelector(`a[href="#${target.id}"]`);
-      if (isIntersecting) a?.setAttribute('aria-current', 'true'); else a?.removeAttribute('aria-current');
+      if (!isIntersecting) continue;
+      const id = /features|more-projects/.test(target.id) ? 'projects' : target.id;
+      for (const a of menu.children) a.hash === '#' + id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
     }
   }, { rootMargin: '-45% 0px -54% 0px' });
-  document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+  document.querySelectorAll('main section[id], #features').forEach(s => spy.observe(s));
 
   // Project filters
   const filters = $('#filters');
@@ -49,12 +50,16 @@
     art.addEventListener('pointerleave', () => { art.style.cssText = ''; });
   });
 
+  // Looping pictures run only while visible
+  const playing = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)));
+  document.querySelectorAll('.art, .spin').forEach(el => playing.observe(el));
+
   // Runs draw(seconds) only while el is on screen and the tab is visible.
   // With reduced motion it draws on request instead of continuously.
   const loop = (el, draw) => {
     let id = 0, seen = false, last = 0, t = 0;
     const tick = now => {
-      t += Math.min((now - last) / 1000, .05); last = now;
+      t += Math.min((now - last) / 1000, .2); last = now;
       draw(t);
       id = requestAnimationFrame(tick);
     };
@@ -83,109 +88,201 @@
     return () => !!p;
   };
 
-  // Hero: the logo in 3D with a team of agents passing messages around it
+  // Header is see-through while it sits on the dark hero
+  const bar = $('.bar'), heroEl = $('.hero');
+  let doorOpen = false;
+  const tone = () => bar.classList.toggle('over',
+    heroEl.getBoundingClientRect().bottom > 64 && !doorOpen && !menu.classList.contains('open'));
+  addEventListener('scroll', tone, { passive: true });
+  btn.addEventListener('click', tone);
+  menu.addEventListener('click', tone);
+  tone();
+
+  /* Hero: a swarm of small diamonds forms the V from the logo. Scrolling turns it into
+     a network, then a tick, and finally moves the camera through the red frame. */
   const hero = async () => {
-    const stage = $('#stage');
+    const stage = $('#stage'), door = $('#door'), said = door.firstElementChild;
+    const beats = [...document.querySelectorAll('.beat')];
     const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
     const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-    const scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, .1, 60);
-    scene.add(new T.HemisphereLight(0xffffff, 0xb9aeb4, 2.2));
-    const sun = new T.DirectionalLight(0xffffff, 3.2);
-    sun.position.set(-4, 6, 7);
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    const scene = new T.Scene(), FOV = 35, tan = Math.tan(FOV / 2 * Math.PI / 180);
+    const camera = new T.PerspectiveCamera(FOV, 1, .1, 60);
+
+    // A small studio of light strips gives the lacquered frame its reflections
+    const studio = new T.Scene();
+    studio.background = new T.Color(0x0b0506);
+    [[-5, 3, 3, 1.2, 7, 14], [5, 1, 4, .7, 8, 9], [0, 6, 0, 8, 1.4, 7], [2, -5, 3, 5, .6, 3]].forEach(([x, y, z, a, b, k]) => {
+      const m = new T.Mesh(new T.PlaneGeometry(a, b), new T.MeshBasicMaterial({ color: new T.Color(k, k, k), side: T.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
+    });
+    const pm = new T.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(studio, .02).texture;
+    pm.dispose();
+    const sun = new T.DirectionalLight(0xffffff, 2.4);
+    sun.position.set(-4, 5, 7);
     scene.add(sun);
-    const red = new T.MeshStandardMaterial({ color: 0xd81e2a, roughness: .38 });
-    const ink = new T.MeshStandardMaterial({ color: 0x17171b, roughness: .3, metalness: .15 });
 
     const poly = pts => new T.Shape(pts.map(p => new T.Vector2(...p)));
-    const solid = (shape, depth, mat) => {
-      const g = new T.ExtrudeGeometry(shape, { depth, bevelSize: .04, bevelThickness: .05, bevelSegments: 3 });
-      g.translate(0, 0, -depth / 2);
-      return new T.Mesh(g, mat);
-    };
     const ring = r => [[0, r], [r, 0], [0, -r], [-r, 0]];
-    const frame = poly(ring(1.95));
-    frame.holes.push(new T.Path(ring(1.68).reverse().map(p => new T.Vector2(...p))));
-    const logo = new T.Group();
-    logo.add(solid(frame, .5, red));
-    logo.add(solid(poly([[-.62, .75], [-.28, .75], [.02, -.3], [.42, .95], [.7, .95], [.14, -.85], [-.16, -.85]]), .34, ink));
-    scene.add(logo);
+    const shape = poly(ring(1.95));
+    shape.holes.push(new T.Path(ring(1.7).reverse().map(p => new T.Vector2(...p))));
+    const fg = new T.ExtrudeGeometry(shape, { depth: .42, bevelSize: .035, bevelThickness: .045, bevelSegments: 4 });
+    fg.translate(0, 0, -.21);
+    const frame = new T.Mesh(fg, new T.MeshPhysicalMaterial({ color: 0xd0101d, roughness: .28, clearcoat: 1, clearcoatRoughness: .06 }));
+    scene.add(frame);
 
-    const names = ['Plan', 'Retrieve', 'Use tools', 'Evaluate', 'Approve'], n = names.length;
-    const team = new T.Group();
-    scene.add(team);
-    const gem = new T.OctahedronGeometry(.24);
-    const nodes = names.map((name, i) => {
-      const mesh = new T.Mesh(gem, i === n - 1 ? red : ink), label = document.createElement('span');
-      label.textContent = name;
-      stage.append(label);
-      team.add(mesh);
-      return { mesh, label };
-    });
-    // Edges: each agent to the next one, and to the centre
-    const pairs = nodes.flatMap((_, i) => [[i, (i + 1) % n], [i, -1]]);
-    const line = new T.BufferGeometry();
-    line.setAttribute('position', new T.BufferAttribute(new Float32Array(pairs.length * 6), 3));
-    const lines = new T.LineSegments(line, new T.LineBasicMaterial({ color: 0x111114, transparent: true, opacity: .35 }));
-    lines.frustumCulled = false;
-    team.add(lines);
-    const dot = new T.SphereGeometry(.065, 12, 8);
-    const pulses = pairs.map(() => { const m = new T.Mesh(dot, red); team.add(m); return m; });
-
-    let w = 1, h = 1, yaw = 0, pitch = 0, px = 0, py = 0;
-    const zero = new T.Vector3(), v = new T.Vector3();
-    const draw = t => {
-      if (!held()) { yaw *= .97; pitch *= .97; }
-      logo.rotation.set(Math.sin(t * .5) * .1 + pitch + py * .15, -.45 + Math.sin(t * .6) * .4 + yaw + px * .3, 0);
-      team.rotation.set(.32 + pitch * .5 + py * .08, yaw * .6 + px * .12, -.14);
-      nodes.forEach(({ mesh }, i) => {
-        const a = i / n * Math.PI * 2 + t * .16 + .5;
-        mesh.position.set(Math.cos(a) * 2.75, Math.sin(a * 2 + t * .3) * .75, Math.sin(a) * 2.75);
-        mesh.rotation.y = t + i;
-      });
-      const at = i => i < 0 ? zero : nodes[i].mesh.position, pos = line.attributes.position;
-      pairs.forEach(([a, b], i) => {
-        pos.setXYZ(i * 2, ...at(a)); pos.setXYZ(i * 2 + 1, ...at(b));
-        pulses[i].position.lerpVectors(at(a), at(b), (t * .4 + i * .37) % 1);
-      });
-      pos.needsUpdate = true;
-      renderer.render(scene, camera);
-      for (const { mesh, label } of nodes) {
-        mesh.getWorldPosition(v);
-        const front = v.z > -.6;
-        v.project(camera);
-        const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
-        label.style.transform = `translate(${x}px,${y + 18}px) translateX(-50%)`;
-        label.style.opacity = front ? 1 : 0;
-      }
+    // Swarm
+    const N = touch ? 1500 : 2800, rnd = (a = 1) => (Math.random() * 2 - 1) * a;
+    const swarm = new T.InstancedMesh(new T.OctahedronGeometry(1), new T.MeshStandardMaterial({ roughness: .3, metalness: .1, flatShading: true }), N);
+    swarm.frustumCulled = false;
+    scene.add(swarm);
+    const fill = (pts, depth) => {   // random points inside an outline
+      const inside = (x, y) => {
+        let c = false;
+        for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+          const [a, b] = pts[i], [p, q] = pts[j];
+          if (b > y !== q > y && x < (p - a) * (y - b) / (q - b) + a) c = !c;
+        }
+        return c;
+      };
+      return () => { for (;;) { const x = rnd(1.4), y = rnd(1.4); if (inside(x, y)) return [x, y, rnd(depth)]; } };
     };
-    const held = drag(stage, (x, y) => {
-      yaw += x; pitch = Math.max(-.7, Math.min(.7, pitch + y)); redraw();
+    const inV = fill([[-.72, .82], [-.34, .82], [.02, -.34], [.46, 1.04], [.78, 1.04], [.16, -.98], [-.18, -.98]], .2);
+    const inTick = fill([[-1.02, .02], [-.72, .32], [-.3, -.12], [.72, .92], [1.02, .62], [-.3, -.72]], .2);
+    const layers = [3, 5, 5, 2].map((n, i) => Array.from({ length: n }, (_, k) => [(i - 1.5) * .92, (k - (n - 1) / 2) * .58, (k % 2 - .5) * .7]));
+    const all = layers.flat(), links = layers.slice(1).flatMap((l, i) => l.flatMap(b => layers[i].map(a => [a, b])));
+    const bits = Array.from({ length: N }, (_, i) => {
+      const knot = i % 2 === 0, d = new T.Vector3().randomDirection();
+      const c = all[i / 2 % all.length | 0];
+      return {
+        v: inV(), k: inTick(), d, s: Math.random(), size: .018 + Math.random() ** 2 * .026,
+        net: knot ? [c[0] + d.x * .13, c[1] + d.y * .13, c[2] + d.z * .13] : null,
+        link: links[i % links.length], u: Math.random(),
+        m: new T.Matrix4().makeRotationFromEuler(new T.Euler(rnd(3), rnd(3), rnd(3))).elements
+      };
     });
-    if (!touch && !calm) $('.hero').addEventListener('pointermove', e => {
-      px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1;
-    });
-    const redraw = loop(stage, draw);
+    const white = new T.Color(0xffffff), hot = new T.Color(0xe01824);
+    bits.forEach((b, i) => swarm.setColorAt(i, i % 7 === 0 ? hot : white));
+
+    const clamp = x => Math.min(1, Math.max(0, x));
+    const ease = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+    const mix = (a, b, k) => a + (b - a) * k;
+    let w = 1, h = 1, wide = true, base = 9, p = 0, last = 0, px = 0, py = 0, mx = 99, my = 99, yaw = 0, lift = 0;
+    let frames = 0, spent = 0, sharp = dpr();
+
+    const draw = t => {
+      const dt = Math.max(0, t - last); last = t;
+      // Slow device: once start-up has settled, render softer and with fewer diamonds
+      if (t < 3) frames = spent = 0;
+      spent += dt;
+      if (++frames === 40) {
+        if (spent / 40 > .03 && sharp > .75) {
+          sharp = Math.max(.75, sharp * .7);
+          renderer.setPixelRatio(sharp);
+          renderer.setSize(w, h, false);
+          swarm.count = Math.max(700, swarm.count * .7 | 0);
+        }
+        frames = spent = 0;
+      }
+      const goal = clamp(-heroEl.getBoundingClientRect().top / (heroEl.offsetHeight - h));
+      p += (goal - p) * (1 - Math.exp(-dt * 8));
+      const net = ease(.12, .3, p), tick = ease(.4, .56, p), fly = ease(.68, .98, p), centre = ease(.64, .78, p);
+      if (!held()) yaw *= .96;
+
+      // Camera: slides to the middle, then through the frame
+      const dist = base * Math.pow(.35 / base, fly);
+      const ox = wide ? w * .22 * (1 - centre) : 0, oy = lift * (1 - centre);
+      camera.setViewOffset(w, h, -ox, -oy, w, h);
+      camera.position.set(0, 0, dist);
+      const calmDown = 1 - centre;
+      frame.rotation.set((Math.sin(t * .5) * .08 + py * .12) * calmDown, ease(.08, .74, p) * Math.PI * 2 + (-.42 + Math.sin(t * .4) * .22 + px * .3 + yaw) * calmDown, 0);
+      frame.visible = dist > .55;
+      swarm.rotation.set(py * .1 * calmDown, (-.3 + Math.sin(t * .4) * .22 + px * .35 + yaw) * calmDown + net * (1 - tick) * .25, 0);
+
+      // Swarm
+      const out = swarm.instanceMatrix.array, unit = 2 * tan * base / h;
+      const hx = (mx - w / 2 - ox) * unit, hy = -(my - h / 2 - oy) * unit;
+      const burst = ease(.66, .86, p);
+      bits.forEach((b, i) => {
+        const born = ease(b.s * .7, b.s * .7 + 1.3, t);
+        const stag = k => ease(b.s * .45, b.s * .45 + .55, k);
+        const a = stag(net), c = stag(tick);
+        let [nx, ny, nz] = b.net || [0, 0, 0];
+        if (!b.net) {
+          const [q, r] = b.link, u = (b.u + t * .09) % 1;
+          nx = mix(q[0], r[0], u); ny = mix(q[1], r[1], u); nz = mix(q[2], r[2], u);
+        }
+        let x = mix(mix(b.v[0], nx, a), b.k[0], c), y = mix(mix(b.v[1], ny, a), b.k[1], c), z = mix(mix(b.v[2], nz, a), b.k[2], c);
+        // Loose in flight, and scattered at the start and end
+        const loose = Math.sin(a * Math.PI) * .7 + Math.sin(c * Math.PI) * .7 + (1 - born) * 5 + burst * (1 + b.s * 4);
+        const hum = Math.sin(t * 1.3 + b.s * 40) * .012;
+        x += b.d.x * (loose + hum); y += b.d.y * (loose + hum); z += b.d.z * (loose + hum);
+        // The pointer pushes the swarm aside
+        const dx = x - hx, dy = y - hy, q = dx * dx + dy * dy;
+        if (q < .3) { const f = (1 - q / .3) * .28 / Math.sqrt(q + .01); x += dx * f; y += dy * f; z += f * .25; }
+        const s = b.size * (b.net ? 1 : mix(1, .62, a * (1 - c))) * born * (1 - burst), e = b.m, o = i * 16;
+        for (let k = 0; k < 11; k++) out[o + k] = e[k] * s;
+        out[o + 12] = x; out[o + 13] = y; out[o + 14] = z; out[o + 15] = 1;
+      });
+      swarm.instanceMatrix.needsUpdate = true;
+      renderer.render(scene, camera);
+
+      // Text beats, and the page beyond the frame seen through its opening
+      const show = [1 - ease(.05, .13, p), ease(.2, .27, p) * (1 - ease(.4, .46, p)), ease(.5, .56, p) * (1 - ease(.65, .7, p))];
+      beats.forEach((el, i) => { el.style.opacity = show[i]; el.style.visibility = show[i] < .01 && i ? 'hidden' : ''; });
+      const r = 1.7 * h / 2 / (tan * dist) * ease(.7, .8, p), X = w / 2 + ox, Y = h / 2 + oy;
+      door.style.clipPath = `polygon(${X}px ${Y - r}px,${X + r}px ${Y}px,${X}px ${Y + r}px,${X - r}px ${Y}px)`;
+      said.style.transform = `scale(${mix(.72, 1, fly)})`;
+      const open = r > h / 2 + w / 2;
+      if (open !== doorOpen) { doorOpen = open; tone(); }
+    };
+    const held = drag(stage, x => { yaw += x; });
+    if (!touch) {
+      stage.parentElement.addEventListener('pointermove', e => {
+        const r = stage.getBoundingClientRect();
+        mx = e.clientX - r.left; my = e.clientY - r.top;
+        px = mx / w * 2 - 1; py = my / h * 2 - 1;
+      });
+      stage.parentElement.addEventListener('pointerleave', () => { mx = my = 99999; });
+    }
+    // Keyboard users who tab back to the hero buttons are taken to them
+    $('#intro').addEventListener('focusin', () => { if (p > .06) scrollTo({ top: 0 }); });
     new ResizeObserver(() => {
-      w = stage.clientWidth; h = stage.clientHeight;
+      w = stage.clientWidth; h = stage.clientHeight; wide = innerWidth > 820;
       camera.aspect = w / h;
-      camera.position.z = Math.max(9.6, 10.4 / camera.aspect + 1.8);
-      camera.updateProjectionMatrix();
-      renderer.setPixelRatio(dpr());
+      // On phones the frame takes the space between the header and the name
+      const top = $('#intro').offsetTop, room = top - 72;
+      lift = wide ? -h * .05 : 64 + room / 2 - h / 2;
+      const share = Math.min(wide ? .74 : room / h, (wide ? .46 : .82) * w / h);
+      base = 3.9 / (2 * tan * share);
+      renderer.setPixelRatio(sharp);
       renderer.setSize(w, h, false);
-      draw(0);
     }).observe(stage);
     stage.prepend(renderer.domElement);
     stage.classList.add('live');
+    loop(stage, draw);
   };
-  // If WebGL or the library is unavailable, the drawn logo stays in place.
-  hero().catch(err => console.warn('3D hero unavailable:', err.message));
+  // Reduced motion and browsers without WebGL get the plain hero with the drawn logo.
+  const gl = !calm && document.createElement('canvas').getContext('webgl2');
+  if (gl) {
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    root.classList.add('pin');
+    hero().catch(err => { root.classList.remove('pin'); tone(); console.warn('3D hero unavailable:', err.message); });
+  }
 
   // Skills globe
   const globe = $('#globe'), g = globe.getContext('2d');
   const words = ['Python', 'LangGraph', 'LangChain', 'RAG', 'MCP', 'FastAPI', 'PyTorch', 'Docker', 'PostgreSQL', 'Databricks', 'Azure', 'AWS', 'GCP', 'Kubernetes', 'Redis', 'MongoDB', 'TensorFlow', 'Hugging Face', 'C++', 'SQL', 'Django', 'Fine-tuning', 'LLM evaluation', 'Multi-agent', 'scikit-learn', 'CI/CD'];
   const pts = words.map((word, i) => {
     const y = 1 - (i + .5) / words.length * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996;
-    return { word, x: Math.cos(a) * r, y, z: Math.sin(a) * r, red: i % 5 === 1 };
+    return { word, x: Math.cos(a) * r, y, z: Math.sin(a) * r};
+  });
+  // Pointing at a skill group lights up its words on the globe
+  let lit = '';
+  document.querySelectorAll('.skills dl div').forEach(d => {
+    d.addEventListener('pointerenter', () => { lit = d.textContent.toLowerCase(); repaint(); });
+    d.addEventListener('pointerleave', () => { lit = ''; repaint(); });
   });
   let size = 0, ay = 0, ax = -.25;
   const paint = t => {
@@ -198,8 +295,9 @@
       return { p, x, y: p.y * cx - z0 * sx, z: z0 * cx + p.y * sx };
     }).sort((m, n) => m.z - n.z).forEach(({ p, x, y, z }) => {
       const k = 1 / (1.55 - z * .45);
-      g.globalAlpha = .16 + (z + 1) / 2 * .84;
-      g.fillStyle = p.red ? '#d81e2a' : '#111114';
+      const hit = lit && lit.includes(p.word.toLowerCase());
+      g.globalAlpha = hit ? 1 : (.1 + ((z + 1) / 2) ** 1.6 * .9) * (lit ? .3 : 1);
+      g.fillStyle = hit ? '#d81e2a' : '#111114';
       g.font = `750 ${Math.max(11, size * .05 * k)}px Archivo, Arial, sans-serif`;
       g.fillText(p.word, size / 2 + x * R * k * 1.25, size / 2 + y * R * k * 1.25);
     });
