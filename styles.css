@@ -519,3 +519,7 @@ main.content, main.content * { color: var(--content-dark) !important; }
 
 /* small tweak: make nav links fully opaque for better contrast */
 .mobile-nav .mobile-nav-links .nav-link{ opacity:1 !important }
+
+/* Icon thumbnails for projects without a screenshot */
+.project-thumb-icon{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#9B5DE5,#00BFA6)}
+.project-card .project-thumb-icon i{color:#fff !important;font-size:2.6rem}

@@ -193,7 +193,7 @@ function initReveal(){
     const reveals = Array.from(document.querySelectorAll('.reveal'));
     reveals.forEach((el,i)=>{
         // additive stagger via inline transition-delay
-        el.style.transitionDelay = `${i * 60}ms`;
+        el.style.transitionDelay = `${(i % 6) * 60}ms`;
         observer.observe(el);
     });
 }
